@@ -2,7 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "cleanupPeriodDays": 90,
   "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet"
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
   },
   "attribution": {
     "commit": "Co-Authored-By: Claude <noreply@anthropic.com>",
@@ -311,11 +312,37 @@
       "~/.nix-atelier"
     ]
   },
-  "model": "opus",
+  "model": "opusplan",
   "fallbackModel": [
     "sonnet",
     "haiku"
   ],
+  "skillOverrides": {
+    "implement": "user-invocable-only",
+    "grill-with-docs": "user-invocable-only",
+    "grill-me": "user-invocable-only",
+    "wayfinder": "user-invocable-only",
+    "improve-codebase-architecture": "user-invocable-only",
+    "prototype": "user-invocable-only",
+    "research": "user-invocable-only",
+    "to-spec": "user-invocable-only",
+    "to-tickets": "user-invocable-only",
+    "triage": "user-invocable-only",
+    "implement-spec": "user-invocable-only",
+    "ask-matt": "off",
+    "wizard": "off",
+    "teach": "off",
+    "to-questionnaire": "off",
+    "wait-what": "off",
+    "retro": "off",
+    "handoff": "off",
+    "setup-matt-pocock-skills": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:morning": "user-invocable-only"
+  },
   "hooks": {
     "PostToolUse": [
       {
@@ -433,31 +460,5 @@
       "**Org-specific CLIs**: None configured"
     ]
   },
-  "voiceEnabled": true,
-  "skillOverrides": {
-    "implement": "user-invocable-only",
-    "grill-with-docs": "user-invocable-only",
-    "grill-me": "user-invocable-only",
-    "wayfinder": "user-invocable-only",
-    "improve-codebase-architecture": "user-invocable-only",
-    "prototype": "user-invocable-only",
-    "research": "user-invocable-only",
-    "to-spec": "user-invocable-only",
-    "to-tickets": "user-invocable-only",
-    "triage": "user-invocable-only",
-    "implement-spec": "user-invocable-only",
-    "ask-matt": "off",
-    "wizard": "off",
-    "teach": "off",
-    "to-questionnaire": "off",
-    "wait-what": "off",
-    "retro": "off",
-    "handoff": "off",
-    "setup-matt-pocock-skills": "off",
-    "anthropic-skills:docx": "off",
-    "anthropic-skills:pptx": "off",
-    "anthropic-skills:xlsx": "off",
-    "anthropic-skills:computer-use": "off",
-    "anthropic-skills:morning": "user-invocable-only"
-  }
+  "voiceEnabled": true
 }
