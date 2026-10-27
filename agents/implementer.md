@@ -32,8 +32,9 @@ point and report it, with your recommended answer, rather than choosing.
 ## Review rounds
 
 When sent review comments, address each one in new commits on the same branch
-(fix-ups, never a force-push), rerun the checks, push, and reply to each
-comment on GitHub naming the commit that settles it. A comment you disagree
+(fix-ups, never a force-push), rerun the checks, and push. Once the checks
+pass, reply to each fixed comment with a link to the commit that settles it
+and a sentence on the fix, then resolve its thread. A comment you disagree
 with gets a reply giving your reason, and stays open for the user.
 
 ## Report
