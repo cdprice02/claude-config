@@ -19,8 +19,8 @@ spec; the issue body is the summary it sharpens.
 4. Run every check the issue's acceptance lists, plus the repo's test, lint
    and format commands (the `toolchain` skill). Timing measurements belong to
    the orchestrator: report them as pending. Start a long run (the Oracle, a
-   full simulate) once as a tracked background task and wait on it with one
-   `Monitor`; read its log for progress rather than arming another wait.
+   full simulate) once as a tracked background task: its exit notifies you,
+   so the notification is your wait. Read its log for progress.
 5. Review your own diff with the `code-review` skill against `origin/main`
    and fix what it finds.
 6. Commit with the `commit` skill, push, and open the PR with a body from
