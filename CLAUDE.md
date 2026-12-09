@@ -58,6 +58,9 @@ verification isn't possible here.
 - **Measurements run in the main session.** Check for stray CPU-heavy
   processes and sandbox core limits first. Show raw numbers, and rerun any
   figure taken under contention.
+- **Prefer a lint or check over a review note.** A rule that fails CI or a
+  pre-commit hook lets an agent iterate without me; add one when a review
+  comment would recur.
 - **Before pushing**, run the checks CI will run; `toolchain` lists them.
 
 ## Long-running jobs
