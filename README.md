@@ -6,12 +6,11 @@ Personal Claude Code configuration, the tree that becomes `~/.claude`.
 pins this repo as a flake input and links it into `~/.claude`, with the
 pinned skills input beside it. A change lands after the pin is bumped and the
 machine switches. To edit live, point `atelier.dotfiles.claude.source` at a
-clone of this repo; the link then follows the working tree.
+clone; the link then follows the working tree.
 
 ## What is tracked
 
-The `.gitignore` denies everything by default; a new file is ignored until
-it is allowed there.
+The `.gitignore` denies everything by default: allow a new file there.
 
 - `CLAUDE.md`: global instructions, kept short.
 - `settings.json`: permissions, hooks, plugins, skill visibility, model.
@@ -26,18 +25,24 @@ Skills are not tracked: nix-atelier links its pinned skills input.
 
 - `session-start.sh`: warns on a cold-cache resume.
 - `commit-msg-check.sh`: commit subject at most 72 chars, body at most 3 lines.
-- `secret-guard.sh`: blocks commands that print a secret or read a credential.
-- `voice-reminder.sh`: in a repo with `docs/agents/voice.md`, blocks edits
-  until it was read.
-- `format-on-edit.sh` and `no-em-dash.sh`: format by extension; reject em-dashes.
+- `secret-guard.sh`: tries to block commands that print a secret or read a
+  credential file.
+- `voice-reminder.sh`: blocks edits until `docs/agents/voice.md` was read.
+- `format-on-edit.sh`, `no-em-dash.sh`: format by extension; reject em-dashes.
 
 ## Limits
 
-Deny rules and `secret-guard.sh` are tripwires: they read command text, so a
-determined or indirect command passes. Sandboxing is the real boundary, and a
-follow-up issue tracks it. The `.env` deny rules cover the Read tool only; a
-shell command that reads the file reaches only the guard and auto mode. Piped
-`env | ...` is denied through the bare `env` rule.
+Deny rules and `secret-guard.sh` are tripwires that read command text.
+Sandboxing is the real boundary, and a follow-up issue tracks it.
+
+- The guard misses globs, `cd` then a relative path, names built at runtime,
+  `python` or `node` reading `os.environ`, `awk` `ENVIRON`, `find -exec`, and
+  taint through `read` or `for` loops. It blocks nesting past six levels.
+- The `.env` deny rules cover the Read tool only; a shell command that reads
+  the file reaches only the guard and auto mode.
+- A piped rule cannot fire, since each side of a pipe is matched alone. Piped
+  `env | ...` is denied through the bare `env` rule, and curl-to-shell by the
+  stdin-shell denies (`sh`, `bash -s`), not by matching the pipe.
 
 ## Make it yours
 
