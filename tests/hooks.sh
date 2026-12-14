@@ -2,6 +2,7 @@
 # Feeds each hook a sample tool-call JSON on stdin and checks its exit code and
 # message. Run from anywhere: paths resolve from this file. Needs jq and
 # python3, like the hooks themselves.
+# shellcheck disable=SC2016 # sample commands are deliberately unexpanded
 set -u
 
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
@@ -9,6 +10,9 @@ scripts="$root/scripts"
 tmp=$(cd "$(mktemp -d)" && pwd -P)
 trap 'rm -rf "$tmp"' EXIT
 
+bash_bin=$(command -v bash)
+# A PATH with no jq, for the missing-dependency warnings.
+mkdir "$tmp/nojq"
 emdash=$(printf '\342\200\224')
 fail=0
 count=0
@@ -18,7 +22,8 @@ count=0
 expect() {
     name=$1 script=$2 want=$3 needle=$4 input=$5
     count=$((count + 1))
-    out=$(printf '%s' "$input" | bash "$scripts/$script" 2>&1)
+    # shellcheck disable=SC2086 # ENVS is a space-separated list of VAR=value
+    out=$(printf '%s' "$input" | env ${ENVS:-} "$bash_bin" "$scripts/$script" 2>&1)
     got=$?
     ok=1
     [ "$got" -eq "$want" ] || ok=0
@@ -65,19 +70,87 @@ expect "em-dash: written dash rejected" no-em-dash.sh 2 "Em-dash written" \
 expect "em-dash: memory index exempt" no-em-dash.sh 0 "" \
     "$(edit_input /home/u/.claude/projects/p/memory/MEMORY.md "a ${emdash} b")"
 
-# secret-guard
-# shellcheck disable=SC2016 # sample commands, deliberately unexpanded
-for c in 'echo $GITHUB_TOKEN' 'echo "${AWS_SECRET_ACCESS_KEY}"' 'printf "%s" $API_KEY' \
-    'printenv' 'printenv HOME' 'env | grep -i token' 'cd x && env | grep -i secret' \
-    'cat ~/.aws/credentials' 'cat ~/.ssh/id_ed25519' 'head -c 40 ~/.config/gh/hosts.yml' \
-    'cat ~/.config/sops/age/keys.txt' 'cat cert.pem'; do
-    expect "secret-guard: blocks $c" secret-guard.sh 2 "Blocked" "$(bash_input "$c")"
-done
-# shellcheck disable=SC2016 # sample commands, deliberately unexpanded
-for c in 'echo hello' 'echo $PATH' 'echo $HOME' 'printf "%s" "$PWD"' 'env | sort' \
-    'cat README.md' 'cat ~/.ssh/config' 'git log --oneline' '[ -n "${GITHUB_TOKEN:-}" ] && echo set'; do
-    expect "secret-guard: allows $c" secret-guard.sh 0 "" "$(bash_input "$c")"
-done
+# secret-guard: each of these must be blocked
+blocks() {
+    for c in "$@"; do
+        expect "secret-guard: blocks ${c%%$'\n'*}" secret-guard.sh 2 "Blocked" "$(bash_input "$c")"
+    done
+}
+# and each of these must pass
+allows() {
+    for c in "$@"; do
+        expect "secret-guard: allows ${c%%$'\n'*}" secret-guard.sh 0 "" "$(bash_input "$c")"
+    done
+}
+blocks 'echo $GITHUB_TOKEN' 'echo "${AWS_SECRET_ACCESS_KEY}"' 'printf "%s" $API_KEY' \
+    'echo $db_password' 'FOO=1 echo $GITHUB_TOKEN' 'A=1 B=2 printf %s $API_KEY' \
+    'bash -c "echo $GITHUB_TOKEN"' "sh -c 'echo \$GITHUB_TOKEN'" "bash -lc 'printenv'" \
+    "eval 'echo \$GITHUB_TOKEN'" 'if true; then echo $GITHUB_TOKEN; fi' \
+    '{ echo $GITHUB_TOKEN; }' 'for i in 1; do printenv; done' \
+    'echo $(printenv)' 'echo `printenv GITHUB_TOKEN`' 'echo "$(printenv HOME)"' \
+    'echo ${!NAME}' 'NAME=GITHUB_TOKEN; echo ${!NAME}' \
+    'x=$GITHUB_TOKEN; echo $x' 'export y=$API_KEY && printf %s "$y"' \
+    'printenv' 'printenv HOME' '/usr/bin/printenv' 'command printenv' 'env printenv' \
+    'env | grep -i token' 'cd x && env | grep -i secret' 'set | grep -i password' \
+    'export -p | grep -i key' 'env | awk "/PAT/"' \
+    'cat ~/.aws/credentials' 'cat ~/.ssh/id_ed25519' 'cat ~/.ssh/*' 'cat < ~/.ssh/id_rsa' \
+    'head -c 40 ~/.config/gh/hosts.yml' 'cat ~/.config/sops/age/keys.txt' 'cat privkey.pem' \
+    'tail ~/.netrc' 'tac ~/.ssh/id_rsa' 'nl ~/.ssh/id_rsa' 'od -c ~/.ssh/id_rsa' 'xxd ~/.ssh/id_rsa' \
+    'sort ~/.aws/credentials' 'jq . ~/.aws/credentials' 'yq . ~/.config/gh/hosts.yml' \
+    'cut -c1-9 ~/.ssh/id_rsa' 'sed p ~/.ssh/id_rsa' 'awk 1 ~/.ssh/id_rsa' \
+    'python3 -c "print(open(\"/home/u/.ssh/id_rsa\").read())"' 'source ~/.aws/credentials' \
+    'rev ~/.ssh/id_rsa' 'paste ~/.ssh/id_rsa' 'column ~/.ssh/id_rsa' 'uniq ~/.ssh/id_rsa' \
+    'fold ~/.ssh/id_rsa' 'diff ~/.ssh/id_rsa x' 'comm ~/.ssh/id_rsa x' 'expand ~/.ssh/id_rsa' \
+    'unexpand ~/.ssh/id_rsa' 'cat ~/.gnupg/private-keys-v1.d/k.key' 'echo ok; cat ~/.ssh/id_rsa'
+allows 'echo hello' 'echo $PATH' 'echo $HOME' 'printf "%s" "$PWD"' \
+    'cat README.md' 'git log --oneline' '[ -n "${GITHUB_TOKEN:-}" ] && echo set' \
+    'echo keyboard passenger monkey' 'echo $KEYBOARD $PASSENGER $MONKEY' 'echo $NOTOKEN' \
+    'echo $TOKEN_COUNT' 'echo $SSH_KEY_PATH' 'echo $monkey' \
+    "echo '\$GITHUB_TOKEN'" 'echo \$GITHUB_TOKEN' 'echo "\$GITHUB_TOKEN"' \
+    "bash -c 'echo hello'" 'echo hi # $GITHUB_TOKEN' 'x=1; echo $x' \
+    'echo hello | grep -i token' 'env FOO=1 ls' 'grep -rn printenv docs' \
+    'cat ~/.ssh/config' 'cat ~/.ssh/known_hosts' 'cat ~/.ssh/authorized_keys' \
+    'cat ~/.ssh/id_ed25519.pub' 'ls ~/.ssh/id_rsa' 'stat ~/.aws/credentials' \
+    'cat /etc/ssl/certs/ca-bundle.crt' 'cat /etc/ssl/certs/ca-bundle.pem' 'cat public.pem' 'cat server.crt' \
+    'cat a.txt; ls ~/.aws/credentials' 'cat a.txt && stat ~/.ssh/id_rsa' 'cat a.txt | wc -l; ls ~/.ssh/id_rsa' \
+    'git commit -m "feat: add thing; printenv"' 'git commit -m "x && cat ~/.ssh/id_rsa | head"' \
+    'git commit -m "fix: echo $GITHUB_TOKEN docs"'
+heredoc=$'git commit -m "$(cat <<\'EOF\'\nfeat: x\n\nmentions printenv; cat ~/.ssh/id_rsa and $GITHUB_TOKEN\nEOF\n)"'
+allows "$heredoc"
+blocks $'cat <<EOF\nvalue: $GITHUB_TOKEN\nEOF'
+allows $'cat <<\'EOF\'\nvalue: $GITHUB_TOKEN\nEOF'
+
+# missing jq: a visible warning, not a silent pass
+ENVS="PATH=$tmp/nojq" expect "secret-guard: warns without jq" secret-guard.sh 0 "jq not found" \
+    '{"tool_input":{"command":"printenv"}}'
+ENVS="PATH=$tmp/nojq" expect "session-start: warns without jq" session-start.sh 0 "jq not found" '{}'
+ENVS="PATH=$tmp/nojq" expect "statusline: warns without jq" statusline.sh 0 "jq not found" '{}'
+
+# format-on-edit
+expect "format: unknown extension silent" format-on-edit.sh 0 "" \
+    "$(edit_input "$tmp/a.txt" x)"
+expect "format: no file path silent" format-on-edit.sh 0 "" '{"tool_input":{}}'
+if command -v ruff >/dev/null 2>&1; then
+    printf 'x   =  1\n' >"$tmp/a.py"
+    expect "format: python file edit passes" format-on-edit.sh 0 "" "$(edit_input "$tmp/a.py" x)"
+    count=$((count + 1))
+    if [ "$(cat "$tmp/a.py")" = "x = 1" ]; then
+        echo "ok   format: ruff rewrote the file"
+    else
+        fail=$((fail + 1))
+        echo "FAIL format: ruff did not rewrite the file"
+    fi
+else
+    echo "skip format: ruff not installed"
+fi
+
+# statusline
+mkdir -p "$tmp/home/.claude"
+printf '{"autoCompactWindow":100000}\n' >"$tmp/home/.claude/settings.json"
+ENVS="HOME=$tmp/home" expect "statusline: model and directory" statusline.sh 0 "Zeta" \
+    '{"model":{"display_name":"Zeta"},"cwd":"/tmp/projx"}'
+ENVS="HOME=$tmp/home" expect "statusline: context bar against the window" statusline.sh 0 "50k/100k" \
+    '{"model":{"display_name":"Zeta"},"cwd":"/tmp/projx","context_window":{"current_usage":{"input_tokens":50000}}}'
 
 # voice-reminder
 repo="$tmp/repo"

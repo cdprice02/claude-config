@@ -1,31 +1,82 @@
 #!/usr/bin/env bash
-# Every script a settings.json hook or the status line runs must exist, and
-# every script under scripts/ must be wired in, so neither a rename nor a new
-# script goes dead silently.
+# settings.json and scripts/ must agree: every hook command is the
+# `bash ~/.claude/scripts/NAME.sh` form and names an existing script, every
+# script is wired, and each runs under the event and matcher listed below. A
+# new script needs a row here, so its wiring is a decision, not an accident.
 set -u
 
 root=$(cd -- "$(dirname -- "$0")/.." && pwd)
+settings="$root/settings.json"
 fail=0
 
-commands=$(jq -r '[.hooks[][].hooks[].command, .statusLine.command] | .[]' "$root/settings.json")
+# script;event;matcher ("-" for none). The status line is its own event.
+expected='commit-msg-check.sh;PreToolUse;Bash
+secret-guard.sh;PreToolUse;Bash
+voice-reminder.sh;PreToolUse;Write|Edit
+format-on-edit.sh;PostToolUse;Write|Edit
+no-em-dash.sh;PostToolUse;Write|Edit
+session-start.sh;SessionStart;-
+statusline.sh;statusLine;-'
 
-# shellcheck disable=SC2088 # a literal ~ in settings.json, not a path to expand
-referenced=$(printf '%s\n' "$commands" | grep -oE '~/\.claude/scripts/[A-Za-z0-9._-]+' | sed 's|^~/\.claude/||' | sort -u)
+# event;matcher;command, one per wired command
+wired=$(jq -r '
+    (.hooks | to_entries[] | .key as $e | .value[] | (.matcher // "-") as $m
+        | .hooks[] | [$e, $m, .command] | join(";")),
+    ("statusLine;-;" + .statusLine.command)' "$settings")
 
-for ref in $referenced; do
-    if [ ! -f "$root/$ref" ]; then
-        echo "settings.json runs $ref, which does not exist"
+actual=""
+while IFS=';' read -r event matcher command; do
+    case "$command" in
+        "bash ~/.claude/scripts/"*.sh) ;;
+        *)
+            echo "settings.json runs '$command' under $event; hook commands must be 'bash ~/.claude/scripts/NAME.sh'"
+            fail=1
+            continue
+            ;;
+    esac
+    name=${command#bash ~/.claude/scripts/}
+    [ -f "$root/scripts/$name" ] || {
+        echo "settings.json runs scripts/$name, which does not exist"
         fail=1
-    fi
-done
+    }
+    actual="$actual$name;$event;$matcher
+"
+done <<EOF
+$wired
+EOF
+
+# Compare as sets: order in settings.json is free.
+check() {
+    printf '%s\n' "$1" | while IFS= read -r row; do
+        [ -n "$row" ] || continue
+        printf '%s\n' "$2" | grep -Fxq -- "$row" || echo "$row"
+    done
+}
+missing=$(check "$expected" "$actual")
+unexpected=$(check "$actual" "$expected")
+if [ -n "$missing" ]; then
+    printf 'expected but not wired (script;event;matcher):\n%s\n' "$missing"
+    fail=1
+fi
+if [ -n "$unexpected" ]; then
+    printf 'wired but not in the expected table of tests/wiring.sh:\n%s\n' "$unexpected"
+    fail=1
+fi
 
 for file in "$root"/scripts/*.sh; do
-    rel="scripts/$(basename -- "$file")"
-    if ! printf '%s\n' "$referenced" | grep -Fxq "$rel"; then
-        echo "$rel is not referenced by any hook or the status line in settings.json"
+    name=$(basename -- "$file")
+    printf '%s\n' "$actual" | grep -q "^$name;" || {
+        echo "scripts/$name is not wired in settings.json"
         fail=1
-    fi
+    }
 done
+
+# Piped `env | ...` is denied through the bare `env` rule: each side of a pipe
+# is matched on its own, so the rule must stay.
+jq -e '.permissions.deny | index("Bash(env)")' "$settings" >/dev/null || {
+    echo 'permissions.deny lost Bash(env)'
+    fail=1
+}
 
 [ "$fail" -eq 0 ] && echo "wiring ok"
 exit "$fail"
