@@ -78,6 +78,19 @@ jq -e '.permissions.deny | index("Bash(env)")' "$settings" >/dev/null || {
     fail=1
 }
 
+# Curl-to-shell is caught by denying a shell that reads its script from stdin:
+# the pipe is split before matching, so a `curl * | sh` rule can never fire.
+for rule in 'Bash(sh)' 'Bash(sh -s*)' 'Bash(bash)' 'Bash(bash -s*)' 'Bash(zsh -s*)'; do
+    jq -e --arg r "$rule" '.permissions.deny | index($r)' "$settings" >/dev/null || {
+        echo "permissions.deny lost $rule"
+        fail=1
+    }
+done
+if jq -e '.permissions.deny[] | select(test("^Bash\\((curl|wget) .*[|]"))' "$settings" >/dev/null; then
+    echo 'permissions.deny holds a piped curl or wget rule, which cannot fire'
+    fail=1
+fi
+
 # Object keys stay alphabetical ("$schema" first) so diffs stay small. Arrays
 # are exempt: order is meaningful in deny carve-outs and hook commands.
 jq -e '[.. | objects | keys_unsorted - ["$schema"] | . == sort] | all' "$settings" >/dev/null || {
