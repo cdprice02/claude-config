@@ -9,6 +9,7 @@ fail=0
 
 commands=$(jq -r '[.hooks[][].hooks[].command, .statusLine.command] | .[]' "$root/settings.json")
 
+# shellcheck disable=SC2088 # a literal ~ in settings.json, not a path to expand
 referenced=$(printf '%s\n' "$commands" | grep -oE '~/\.claude/scripts/[A-Za-z0-9._-]+' | sed 's|^~/\.claude/||' | sort -u)
 
 for ref in $referenced; do

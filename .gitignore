@@ -1,4 +1,4 @@
-# Deny everything by default — only explicitly listed files are tracked
+# Deny everything by default: only explicitly listed files are tracked
 *
 
 # Core config files

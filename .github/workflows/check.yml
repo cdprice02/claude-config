@@ -28,7 +28,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: shellcheck scripts/*.sh
+      - run: shellcheck scripts/*.sh tests/*.sh
+
+  hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash tests/hooks.sh
+      - run: bash tests/wiring.sh
 
   settings-schema:
     runs-on: ubuntu-latest
