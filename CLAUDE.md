@@ -6,11 +6,7 @@ Global guidance for Claude Code, loaded every session: keep it short.
 > internal project names, hostnames, and infrastructure detail. Anything
 > work-specific belongs on the private work branch.
 
-## About me
-
-ML/data engineer by trade (Python); personal projects in Rust, Nix, and a
-homelab. Prefer explainable, well-established solutions over marginally
-faster ones.
+I prefer explainable, well-established solutions over marginally faster ones.
 
 ## Writing
 
@@ -27,20 +23,8 @@ belong in commits and PRs; what the code visibly does needs no comment.
 ## Environment
 
 Claude Code runs on macOS, WSL2, Git Bash, and Linux: keep shell snippets
-POSIX-portable and paths forward-slashed. `CLAUDE_PROFILE` is `personal`
-(subscription auth) or `work` (AWS Bedrock). Bedrock has no `WebSearch` and
-no claude.ai connectors: use `WebFetch` against allowlisted domains.
-
-Python tools install with `uv tool install`, never `pip`.
-
-## Skills to call first
-
-- Before a project's build, test, lint, or watch command: `toolchain`. A
-  repo's own `docs/agents/toolchain.md` overrides it.
-- Before any git commit, branch, or push: `commit`.
-- Before writing a skill, a CLAUDE.md, or a per-repo CLAUDE.md:
-  `writing-for-agents`. A per-repo CLAUDE.md holds only what that repo does
-  differently from this file.
+POSIX-portable and paths forward-slashed. Python tools install with
+`uv tool install`, never `pip`.
 
 ## Verification
 
@@ -61,7 +45,7 @@ verification isn't possible here.
 - **Prefer a lint or check over a review note.** A rule that fails CI or a
   pre-commit hook lets an agent iterate without me; add one when a review
   comment would recur.
-- **Before pushing**, run the checks CI will run; `toolchain` lists them.
+- **Before pushing**, run the checks CI will run.
 
 ## Long-running jobs
 
@@ -78,8 +62,6 @@ background task and wait with `Monitor`, not sleep loops.
   recommending a direction or writing prose for it.
 - When a brief's premise is ambiguous, state your reading in one line before
   building on it.
-- Prior context (a project, acronym, past decision, person) lives in the
-  Obsidian vault: the `vault` skill. Library docs: Context7.
 
 ## Memory
 
