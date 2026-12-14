@@ -365,15 +365,6 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash ~/.claude/scripts/profile-check.sh",
-            "statusMessage": "Checking profile..."
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
             "command": "bash ~/.claude/scripts/session-start.sh"
           }
         ]
@@ -386,6 +377,10 @@
           {
             "type": "command",
             "command": "bash ~/.claude/scripts/commit-msg-check.sh"
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/scripts/secret-guard.sh"
           }
         ]
       },
