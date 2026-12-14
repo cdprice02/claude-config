@@ -120,10 +120,52 @@ allows "$heredoc"
 blocks $'cat <<EOF\nvalue: $GITHUB_TOKEN\nEOF'
 allows $'cat <<\'EOF\'\nvalue: $GITHUB_TOKEN\nEOF'
 
+# writers and transformers are not readers; a credential-looking name is not a read
+allows 'cp server.pem /etc/ssl/' 'mv key.pem old.pem' 'curl -o x.pem https://example.com/x' \
+    'openssl x509 -in cert.pem -noout -text' 'tee out.pem' 'wget -O a.pem https://example.com/a'
+# the pattern argument of grep, rg and sed is not a file
+allows 'rg ".ssh/id_rsa" src' 'grep -rn "\.pem" .' "grep -n 'privkey.pem' docs/x.md" \
+    'sed -n "/id_rsa.pem/p" notes.txt'
+blocks 'grep -rn foo ~/.ssh/id_rsa' 'rg token ~/.aws/credentials' 'grep -e foo ~/.ssh/id_rsa' \
+    'grep -n pat < ~/.ssh/id_rsa' 'sed -n 1p ~/.ssh/id_rsa'
+# path normalisation and the wider credential list
+blocks 'cat ~/.ssh//id_rsa' 'cat ~/./.ssh/id_rsa' 'cat /home/u/.ssh/./id_rsa' \
+    'cat ~/.config/gh/hosts.yaml' 'cat ~/.git-credentials' 'cat ~/.npmrc' \
+    'cat ~/.docker/config.json' 'cat /etc/shadow' 'cat /proc/self/environ' \
+    'strings /proc/1234/environ' 'xargs -0 -n1 < /proc/self/environ' 'tr "\0" "\n" < /proc/self/environ'
+allows 'cat /etc/passwd' 'ls /proc/self/status' 'cat /proc/self/status'
+# redirects glued to the command name
+blocks 'cat</home/u/.ssh/id_rsa' 'head -1</home/u/.ssh/id_rsa' $'cat<<EOF\nvalue: $GITHUB_TOKEN\nEOF' \
+    'cat<<<$GITHUB_TOKEN'
+allows 'cat</dev/null' 'echo hi>out.txt' 'ls 2>&1' 'ls >/dev/null 2>&1' 'echo a &>/dev/null' \
+    $'cat<<\'EOF\'\n$GITHUB_TOKEN\nEOF'
+# a heredoc or here-string fed to a shell is a command payload
+blocks $'bash <<EOF\necho $GITHUB_TOKEN\nEOF' $'sh <<\'EOF\'\nprintenv\nEOF' \
+    $'bash <<-EOF\ncat ~/.ssh/id_rsa\nEOF' 'bash <<< "printenv"' $'zsh<<EOF\nprintenv\nEOF'
+allows $'bash <<EOF\necho hello\nEOF' $'bash <<EOF\necho keyboard\nEOF'
+# public key names pass; other key names still block
+allows 'echo $PUBLIC_KEY' 'echo $SSH_PUBLIC_KEY' 'echo $DEPLOY_PUB_KEY' 'echo $PUB_KEY'
+blocks 'echo $PRIVATE_KEY' 'echo $SSH_KEY' 'echo $PUBLIC_KEY_TOKEN'
+# nesting: six levels are followed, a seventh is blocked, not passed
+nest6='echo $(echo $(echo $(echo $(echo $(echo $(echo hi))))))'
+nest7='echo $(echo $(echo $(echo $(echo $(echo $(echo $(echo hi)))))))'
+nest7s='echo $(echo $(echo $(echo $(echo $(echo $(echo $(printenv)))))))'
+allows "$nest6"
+expect "secret-guard: blocks nesting past 6" secret-guard.sh 2 "too deep" "$(bash_input "$nest7")"
+expect "secret-guard: blocks secret at depth 7" secret-guard.sh 2 "Blocked" "$(bash_input "$nest7s")"
+
 # missing jq: a visible warning, not a silent pass
 ENVS="PATH=$tmp/nojq" expect "secret-guard: warns without jq" secret-guard.sh 0 "jq not found" \
     '{"tool_input":{"command":"printenv"}}'
 ENVS="PATH=$tmp/nojq" expect "session-start: warns without jq" session-start.sh 0 "jq not found" '{}'
+# jq present but unable to read the input: the same visible warning
+expect "secret-guard: warns on bad JSON" secret-guard.sh 0 "could not read" 'not json'
+expect "secret-guard: warns on non-string command" secret-guard.sh 0 "could not read" \
+    '{"tool_input":{"command":123}}'
+expect "secret-guard: warns on lone surrogate" secret-guard.sh 0 "could not read" \
+    '{"tool_input":{"command":"\ud800"}}'
+expect "secret-guard: no command passes silently" secret-guard.sh 0 "" '{"tool_input":{"file_path":"x"}}'
+expect "session-start: warns on bad JSON" session-start.sh 0 "could not read" 'not json'
 ENVS="PATH=$tmp/nojq" expect "statusline: warns without jq" statusline.sh 0 "jq not found" '{}'
 
 # format-on-edit
