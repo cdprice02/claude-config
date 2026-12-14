@@ -78,5 +78,12 @@ jq -e '.permissions.deny | index("Bash(env)")' "$settings" >/dev/null || {
     fail=1
 }
 
+# Object keys stay alphabetical ("$schema" first) so diffs stay small. Arrays
+# are exempt: order is meaningful in deny carve-outs and hook commands.
+jq -e '[.. | objects | keys_unsorted - ["$schema"] | . == sort] | all' "$settings" >/dev/null || {
+    echo 'settings.json object keys are not alphabetical'
+    fail=1
+}
+
 [ "$fail" -eq 0 ] && echo "wiring ok"
 exit "$fail"

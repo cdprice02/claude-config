@@ -1,15 +1,97 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
-  "cleanupPeriodDays": 90,
-  "env": {
-    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
-    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
-  },
+  "agentPushNotifEnabled": true,
+  "alwaysThinkingEnabled": true,
   "attribution": {
     "commit": "Co-Authored-By: Claude <noreply@anthropic.com>",
     "pr": "Co-Authored-By: Claude <noreply@anthropic.com>"
   },
+  "autoCompactEnabled": true,
+  "autoCompactWindow": 250000,
+  "autoMemoryEnabled": true,
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "**Trusted domains**: cache.nixos.org and *.cachix.org (binary caches)",
+      "**Secrets management**: secrets are managed with sops-nix and age; encrypted files in a repo are expected, decrypted values and age keys must not be printed or copied"
+    ],
+    "soft_deny": [
+      "$defaults"
+    ]
+  },
+  "autoUpdatesChannel": "latest",
+  "cleanupPeriodDays": 90,
+  "effortLevel": "high",
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": true
+  },
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet",
+    "CLAUDE_CODE_SUBAGENT_MODEL_FORCE": "1"
+  },
+  "fallbackModel": [
+    "sonnet",
+    "haiku"
+  ],
+  "fileCheckpointingEnabled": true,
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "bash ~/.claude/scripts/format-on-edit.sh",
+            "statusMessage": "Formatting...",
+            "type": "command"
+          },
+          {
+            "command": "bash ~/.claude/scripts/no-em-dash.sh",
+            "type": "command"
+          }
+        ],
+        "matcher": "Write|Edit"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "bash ~/.claude/scripts/commit-msg-check.sh",
+            "type": "command"
+          },
+          {
+            "command": "bash ~/.claude/scripts/secret-guard.sh",
+            "type": "command"
+          }
+        ],
+        "matcher": "Bash"
+      },
+      {
+        "hooks": [
+          {
+            "command": "bash ~/.claude/scripts/voice-reminder.sh",
+            "type": "command"
+          }
+        ],
+        "matcher": "Write|Edit"
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "bash ~/.claude/scripts/session-start.sh",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
+  "inputNeededNotifEnabled": true,
+  "model": "opusplan",
   "permissions": {
+    "additionalDirectories": [
+      "~/repos/obsidian"
+    ],
     "allow": [
       "Bash(actionlint*)",
       "Bash(aws sts get-caller-identity*)",
@@ -306,80 +388,6 @@
       "mcp__claude_ai_hive__*",
       "mcp__ide__*"
     ],
-    "deny": [
-      "Bash(dd if=/dev/random of=/dev/*)",
-      "Bash(dd if=/dev/zero of=/dev/*)",
-      "Bash(fdisk*)",
-      "Bash(halt*)",
-      "Bash(init 0*)",
-      "Bash(init 6*)",
-      "Bash(mkfs*)",
-      "Bash(parted*)",
-      "Bash(pkexec *)",
-      "Bash(poweroff*)",
-      "Bash(reboot*)",
-      "Bash(rm -rf /)",
-      "Bash(rm -rf /*)",
-      "Bash(shutdown*)",
-      "Bash(sudo -i*)",
-      "Bash(sudo -l*)",
-      "Bash(sudo > /etc/*)",
-      "Bash(sudo chmod 777 /*)",
-      "Bash(sudo chown * /*)",
-      "Bash(sudo reboot*)",
-      "Bash(sudo rm -rf /)",
-      "Bash(sudo rm -rf /*)",
-      "Bash(sudo rm -rf /etc/*)",
-      "Bash(sudo rm /bin/*)",
-      "Bash(sudo rm /etc/*)",
-      "Bash(sudo rm /usr/*)",
-      "Bash(sudo shutdown*)",
-      "Bash(sudo su -*)",
-      "Bash(sudo su*)",
-      "Bash(printenv*)",
-      "Bash(env)",
-      "Bash(gh auth token*)",
-      "Bash(security find-generic-password*)",
-      "Bash(security find-internet-password*)",
-      "Bash(security dump-keychain*)",
-      "Bash(secret-tool lookup*)",
-      "Bash(rm -rf ~*)",
-      "Bash(rm -rf $HOME*)",
-      "Bash(diskutil erase*)",
-      "Bash(diskutil partitionDisk*)",
-      "Bash(wipefs*)",
-      "Bash(shred*)",
-      "Bash(pip install*)",
-      "Bash(pip3 install*)",
-      "Bash(python -m pip install*)",
-      "Bash(python3 -m pip install*)",
-      "Bash(curl * | sh*)",
-      "Bash(curl * | bash*)",
-      "Bash(wget * | sh*)",
-      "Bash(wget * | bash*)",
-      "Read(~/.ssh/**)",
-      "Read(~/.aws/**)",
-      "Read(~/.config/gh/hosts.yml)",
-      "Read(~/.config/sops/age/keys.txt)",
-      "Read(~/.gnupg/**)",
-      "Read(**/*.pem)",
-      "Edit(~/.ssh/**)",
-      "Edit(~/.aws/**)",
-      "Edit(~/.config/gh/hosts.yml)",
-      "Edit(~/.config/sops/age/keys.txt)",
-      "Edit(~/.gnupg/**)",
-      "Edit(**/*.pem)",
-      "Read(.env)",
-      "Read(.env.*)",
-      "Read(*.env)",
-      "Read(.envrc)",
-      "Read(!.env.example)",
-      "Read(!.env.sample)",
-      "Read(!sample.env)",
-      "Read(!example.env)",
-      "Read(!.env.*.example)",
-      "Read(!.env.*.sample)"
-    ],
     "ask": [
       "Bash(env * *)",
       "Bash(find * -delete)",
@@ -540,126 +548,118 @@
       "mcp__claude_ai_hive__forager_daily_note_append"
     ],
     "defaultMode": "auto",
-    "additionalDirectories": [
-      "~/repos/obsidian"
+    "deny": [
+      "Bash(dd if=/dev/random of=/dev/*)",
+      "Bash(dd if=/dev/zero of=/dev/*)",
+      "Bash(fdisk*)",
+      "Bash(halt*)",
+      "Bash(init 0*)",
+      "Bash(init 6*)",
+      "Bash(mkfs*)",
+      "Bash(parted*)",
+      "Bash(pkexec *)",
+      "Bash(poweroff*)",
+      "Bash(reboot*)",
+      "Bash(rm -rf /)",
+      "Bash(rm -rf /*)",
+      "Bash(shutdown*)",
+      "Bash(sudo -i*)",
+      "Bash(sudo -l*)",
+      "Bash(sudo > /etc/*)",
+      "Bash(sudo chmod 777 /*)",
+      "Bash(sudo chown * /*)",
+      "Bash(sudo reboot*)",
+      "Bash(sudo rm -rf /)",
+      "Bash(sudo rm -rf /*)",
+      "Bash(sudo rm -rf /etc/*)",
+      "Bash(sudo rm /bin/*)",
+      "Bash(sudo rm /etc/*)",
+      "Bash(sudo rm /usr/*)",
+      "Bash(sudo shutdown*)",
+      "Bash(sudo su -*)",
+      "Bash(sudo su*)",
+      "Bash(printenv*)",
+      "Bash(env)",
+      "Bash(gh auth token*)",
+      "Bash(security find-generic-password*)",
+      "Bash(security find-internet-password*)",
+      "Bash(security dump-keychain*)",
+      "Bash(secret-tool lookup*)",
+      "Bash(rm -rf ~*)",
+      "Bash(rm -rf $HOME*)",
+      "Bash(diskutil erase*)",
+      "Bash(diskutil partitionDisk*)",
+      "Bash(wipefs*)",
+      "Bash(shred*)",
+      "Bash(pip install*)",
+      "Bash(pip3 install*)",
+      "Bash(python -m pip install*)",
+      "Bash(python3 -m pip install*)",
+      "Bash(curl * | sh*)",
+      "Bash(curl * | bash*)",
+      "Bash(wget * | sh*)",
+      "Bash(wget * | bash*)",
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.config/gh/hosts.yml)",
+      "Read(~/.config/sops/age/keys.txt)",
+      "Read(~/.gnupg/**)",
+      "Read(**/*.pem)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.config/gh/hosts.yml)",
+      "Edit(~/.config/sops/age/keys.txt)",
+      "Edit(~/.gnupg/**)",
+      "Edit(**/*.pem)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(*.env)",
+      "Read(.envrc)",
+      "Read(!.env.example)",
+      "Read(!.env.sample)",
+      "Read(!sample.env)",
+      "Read(!example.env)",
+      "Read(!.env.*.example)",
+      "Read(!.env.*.sample)"
     ]
   },
-  "model": "opusplan",
-  "fallbackModel": [
-    "sonnet",
-    "haiku"
-  ],
+  "showThinkingSummaries": true,
   "skillOverrides": {
-    "implement": "user-invocable-only",
-    "grill-with-docs": "user-invocable-only",
+    "anthropic-skills:computer-use": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:morning": "user-invocable-only",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off",
+    "ask-matt": "off",
     "grill-me": "user-invocable-only",
-    "wayfinder": "user-invocable-only",
+    "grill-with-docs": "user-invocable-only",
+    "handoff": "off",
+    "implement": "user-invocable-only",
+    "implement-spec": "user-invocable-only",
     "improve-codebase-architecture": "user-invocable-only",
     "prototype": "user-invocable-only",
     "research": "user-invocable-only",
+    "retro": "off",
+    "setup-matt-pocock-skills": "off",
+    "teach": "off",
+    "to-questionnaire": "off",
     "to-spec": "user-invocable-only",
     "to-tickets": "user-invocable-only",
     "triage": "user-invocable-only",
-    "implement-spec": "user-invocable-only",
-    "ask-matt": "off",
-    "wizard": "off",
-    "teach": "off",
-    "to-questionnaire": "off",
     "wait-what": "off",
-    "retro": "off",
-    "handoff": "off",
-    "setup-matt-pocock-skills": "off",
-    "anthropic-skills:docx": "off",
-    "anthropic-skills:pptx": "off",
-    "anthropic-skills:xlsx": "off",
-    "anthropic-skills:computer-use": "off",
-    "anthropic-skills:morning": "user-invocable-only"
-  },
-  "hooks": {
-    "PostToolUse": [
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/scripts/format-on-edit.sh",
-            "statusMessage": "Formatting..."
-          },
-          {
-            "type": "command",
-            "command": "bash ~/.claude/scripts/no-em-dash.sh"
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/scripts/session-start.sh"
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/scripts/commit-msg-check.sh"
-          },
-          {
-            "type": "command",
-            "command": "bash ~/.claude/scripts/secret-guard.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash ~/.claude/scripts/voice-reminder.sh"
-          }
-        ]
-      }
-    ]
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "bash ~/.claude/scripts/statusline.sh"
-  },
-  "enabledPlugins": {
-    "rust-analyzer-lsp@claude-plugins-official": true
+    "wayfinder": "user-invocable-only",
+    "wizard": "off"
   },
   "spinnerTipsEnabled": false,
-  "alwaysThinkingEnabled": true,
-  "effortLevel": "high",
-  "autoCompactWindow": 250000,
-  "autoUpdatesChannel": "latest",
+  "statusLine": {
+    "command": "bash ~/.claude/scripts/statusline.sh",
+    "type": "command"
+  },
+  "theme": "dark-ansi",
   "tui": "fullscreen",
+  "verbose": true,
   "voice": {
     "mode": "tap"
-  },
-  "autoMemoryEnabled": true,
-  "showThinkingSummaries": true,
-  "theme": "dark-ansi",
-  "verbose": true,
-  "autoCompactEnabled": true,
-  "fileCheckpointingEnabled": true,
-  "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
-  "autoMode": {
-    "soft_deny": [
-      "$defaults"
-    ],
-    "environment": [
-      "$defaults",
-      "**Trusted domains**: cache.nixos.org and *.cachix.org (binary caches)",
-      "**Secrets management**: secrets are managed with sops-nix and age; encrypted files in a repo are expected, decrypted values and age keys must not be printed or copied"
-    ]
   },
   "voiceEnabled": true
 }
