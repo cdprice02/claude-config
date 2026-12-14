@@ -5,7 +5,11 @@
 # fields appear only for resume/fork with at least one prior response.
 set -u
 
-command -v jq >/dev/null 2>&1 || exit 0
+if ! command -v jq >/dev/null 2>&1; then
+    echo "session-start: jq not found on PATH; cold-resume warnings are off" >&2
+    printf '{"systemMessage":"session-start: jq not found on PATH; cold-resume warnings are off"}\n'
+    exit 0
+fi
 
 cat | jq -r '
     select(.prompt_cache_likely_expired == true and (.context_tokens // 0) >= 50000)
