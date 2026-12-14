@@ -10,6 +10,10 @@
 # quoted message do not split a command. Nested command substitutions,
 # `bash -c` payloads, `eval`, env-assignment prefixes and `x=$TOKEN` taint are
 # followed.
+#
+# Nesting (substitutions, `bash -c`, `eval`, heredocs fed to a shell) is
+# followed six levels deep. Deeper input is blocked, not passed: unbounded
+# recursion is not worth supporting, and a command that deep is not honest.
 set -u
 
 warn() {
@@ -21,7 +25,8 @@ warn() {
 command -v jq >/dev/null 2>&1 || warn "jq not found on PATH"
 command -v python3 >/dev/null 2>&1 || warn "python3 not found on PATH"
 
-cmd=$(jq -r '.tool_input.command // empty')
+cmd=$(jq -r '(.tool_input.command // empty) | if type == "string" then . else error("command is not a string") end' 2>/dev/null) ||
+    warn "jq could not read the hook input"
 [ -n "$cmd" ] || exit 0
 
 py=$(
@@ -43,15 +48,24 @@ WRAPPERS = {"command", "builtin", "exec", "nohup", "nice", "time", "sudo",
 DECL = {"export", "declare", "local", "readonly", "typeset"}
 FILTERS = {"grep", "egrep", "fgrep", "rg", "ag", "awk", "gawk", "sed"}
 ENV_DUMPERS = {"env", "set", "export", "declare", "typeset"}
+# Commands that print or parse a file they are given. Writers and transformers
+# (cp, mv, tee, curl, wget, openssl, split) are left out: they move a file or
+# a path name, they do not show it.
 READERS = {"cat", "bat", "less", "more", "head", "tail", "tac", "nl", "od", "xxd",
-           "strings", "base64", "cp", "mv", "grep", "egrep", "fgrep", "rg", "sort",
+           "strings", "base64", "grep", "egrep", "fgrep", "rg", "ag", "sort",
            "jq", "yq", "cut", "sed", "awk", "gawk", "python", "python3", "perl",
            "ruby", "node", "source", ".", "rev", "paste", "column", "uniq", "fold",
-           "diff", "comm", "expand", "unexpand", "tee", "curl", "wget", "split",
-           "join", "hexdump", "openssl"}
+           "diff", "comm", "expand", "unexpand", "join", "hexdump"}
+# For these the first non-option word is a pattern or program, not a file.
+PATTERN_FIRST = {"grep", "egrep", "fgrep", "rg", "ag", "sed", "awk", "gawk"}
+PATTERN_OPTS = {"-e", "--regexp", "-f", "--file"}
+VALUE_OPTS = {"-A", "-B", "-C", "-m", "-g", "-t", "-T", "-d", "-D", "--max-count",
+              "--glob", "--type", "--context", "--after-context",
+              "--before-context", "--include", "--exclude", "-F", "-v"}
 ASSIGN = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\+?=")
 REDIR = re.compile(r"^(\d*|&)[<>]")
-BARE_REDIR = re.compile(r"^(\d*|&)(<<<|<<-|<<|<|>>|>\||>|&>>|&>)$")
+BARE_REDIR = re.compile(r"^(\d*|&)(<<<|<<-|<<|<&|<>|<|>>|>\||>&|>|&>>|&>)$")
+REDIR_OP = re.compile(r"<<<|<<-|<<|<&|<>|<|>>|>\||>&|>")
 VAR = re.compile(r"\$\{?(!?)([A-Za-z_][A-Za-z0-9_]*)")
 ENV_SECRET = re.compile(r"token|secret|key|pass|cred|auth|\bpat\b", re.I)
 
@@ -67,7 +81,10 @@ def block(why):
 
 
 def secret_name(name):
-    return name.upper().split("_")[-1] in SECRET_LAST
+    up = name.upper()
+    if up.endswith(("PUBLIC_KEY", "_PUB_KEY")) or up == "PUB_KEY":
+        return False
+    return up.split("_")[-1] in SECRET_LAST
 
 
 def match_paren(text, k):
@@ -211,8 +228,18 @@ def parse(text):
             two = text[i:i + 2]
             end_seg("|")
             i += 2 if two in ("||", "|&") else 1
+        elif c in "<>":
+            fd = "".join(raw)
+            if not (state["inword"] and not state["quoted"] and (fd.isdigit() or fd == "&")):
+                end_word()
+            op = REDIR_OP.match(text, i).group(0)
+            raw.append(op)
+            val.append(op)
+            state["inword"] = True
+            end_word()
+            i += len(op)
         elif c == "&":
-            if text[i - 1:i] in ("<", ">") or (text[i + 1:i + 2] == ">" and not state["inword"]):
+            if text[i + 1:i + 2] == ">" and not state["inword"]:
                 raw.append(c)
                 val.append(c)
                 state["inword"] = True
@@ -277,15 +304,55 @@ def taint(assign, tainted):
         tainted.discard(name)
 
 
+def norm_path(tok):
+    t = re.sub(r"/+", "/", tok.rstrip(")],;"))
+    while "/./" in t:
+        t = t.replace("/./", "/")
+    return t[2:] if t.startswith("./") else t
+
+
+def environ_path(tok):
+    return re.search(r"(?:^|/)proc/[^/]+/environ$", norm_path(tok)) is not None
+
+
+def operands(cmd, raws):
+    """The file operands: for grep, rg and sed the pattern or program is not one."""
+    if cmd not in PATTERN_FIRST:
+        return raws
+    out, have_pat, i = [], False, 0
+    while i < len(raws):
+        r = raws[i]
+        if r in PATTERN_OPTS:
+            have_pat = True
+            i += 2
+        elif r.startswith("--regexp=") or r.startswith("--file="):
+            have_pat = True
+            i += 1
+        elif r in VALUE_OPTS:
+            i += 2
+        elif r.startswith("-") and r != "-":
+            i += 1
+        else:
+            if have_pat:
+                out.append(r)
+            have_pat = True
+            i += 1
+    return out
+
+
 def cred_path(tok):
-    t = tok.rstrip(")],;")
+    t = norm_path(tok)
     m = re.search(r"(?:^|/)\.ssh/(.*)$", t)
     if m:
         base = m.group(1)
         return not (base in SSH_OK or base.endswith(".pub") or base.startswith("config.d/"))
     if re.search(r"(?:^|/)\.aws/(credentials|sso/|cli/cache/)", t):
         return True
-    if re.search(r"(?:^|/)\.config/gh/hosts\.yml$", t):
+    if re.search(r"(?:^|/)\.config/gh/hosts\.ya?ml$", t):
+        return True
+    if re.search(r"(?:^|/)\.(git-credentials|npmrc)$", t):
+        return True
+    if re.search(r"(?:^|/)\.docker/config\.json$", t) or re.search(r"^/etc/g?shadow$", t):
         return True
     if re.search(r"(?:^|/)sops/age/keys\.txt$", t):
         return True
@@ -301,12 +368,15 @@ def cred_path(tok):
 
 def analyze(text, tainted, depth=0):
     if depth > 6:
-        return
+        block("command nesting is too deep to check (limit 6 levels)")
     segs, inner = parse(text)
     for sub in inner:
         analyze(sub, tainted, depth + 1)
     prev = None
     for sep, words, bodies in segs:
+        for r, _ in words:
+            if environ_path(r):
+                block("a process environment is read")
         assigns, cmd, args = effective(words)
         for a in assigns:
             taint(a, tainted)
@@ -327,8 +397,14 @@ def analyze(text, tainted, depth=0):
                 if r.startswith("-") and not r.startswith("--") and "c" in r and idx + 1 < len(raws):
                     analyze(raws[idx + 1], tainted, depth + 1)
                     break
+        if cmd in SHELLS:
+            for body, _ in bodies:
+                analyze(body, tainted, depth + 1)
+            if "<<<" in raws and raws.index("<<<") + 1 < len(raws):
+                analyze(raws[raws.index("<<<") + 1], tainted, depth + 1)
         if cmd == "eval":
             analyze(" ".join(raws), tainted, depth + 1)
+
 
         if (sep == "|" and prev and cmd in FILTERS and prev[0] in ENV_DUMPERS
                 and (prev[0] in ("env", "set") or "-p" in prev[1] or "-x" in prev[1])
@@ -346,7 +422,7 @@ def analyze(text, tainted, depth=0):
                     block("%s is printed" % hit)
 
         if cmd in READERS:
-            for r in raws:
+            for r in operands(cmd, raws):
                 for tok in [r] + [t for t in re.split(r"[\s'\"=:,()<>]+", r) if t]:
                     if cred_path(tok):
                         block("%s reads a credential file" % cmd)

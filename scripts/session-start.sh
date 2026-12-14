@@ -5,17 +5,20 @@
 # fields appear only for resume/fork with at least one prior response.
 set -u
 
-if ! command -v jq >/dev/null 2>&1; then
-    echo "session-start: jq not found on PATH; cold-resume warnings are off" >&2
-    printf '{"systemMessage":"session-start: jq not found on PATH; cold-resume warnings are off"}\n'
+warn() {
+    echo "session-start: $1; cold-resume warnings are off" >&2
+    printf '{"systemMessage":"session-start: %s; cold-resume warnings are off"}\n' "$1"
     exit 0
-fi
+}
 
-cat | jq -r '
+command -v jq >/dev/null 2>&1 || warn "jq not found on PATH"
+
+out=$(jq -r '
     select(.prompt_cache_likely_expired == true and (.context_tokens // 0) >= 50000)
     | {systemMessage:
         ("Cold resume: \(.context_tokens / 1000 | floor)k tokens to re-cache"
          + (if .estimated_cache_write_usd then " (~$\(.estimated_cache_write_usd * 100 | round / 100))" else "" end)
          + ", idle \(.seconds_since_last_response / 3600 * 10 | floor / 10)h. Consider /compact or a fresh session with a handoff.")}
-' 2>/dev/null || true
+' 2>/dev/null) || warn "jq could not read the hook input"
+[ -z "$out" ] || printf '%s\n' "$out"
 exit 0
