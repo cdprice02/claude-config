@@ -4,7 +4,7 @@ Global guidance for Claude Code, loaded every session: keep it short.
 
 > This file lives in a **public** repository. Keep it free of employer names,
 > internal project names, hostnames, and infrastructure detail. Anything
-> work-specific belongs on the private work branch.
+> work-specific belongs in a separate private overlay.
 
 I prefer explainable, well-established solutions over marginally faster ones.
 
