@@ -15,18 +15,22 @@ repos:
 
   # shellcheck and markdownlint run via `language: system`, resolving to
   # whatever's on PATH (e.g. via `nix shell nixpkgs#shellcheck
-  # nixpkgs#markdownlint-cli`) rather than pre-commit managing its own copy —
-  # matches the CI workflow's tool versions and nix-config's own pattern for
-  # the same reason: one source of truth instead of three.
+  # nixpkgs#markdownlint-cli`) rather than pre-commit managing its own copy.
   - repo: local
     hooks:
       - id: shellcheck
         name: shellcheck
         entry: shellcheck
         language: system
-        files: ^scripts/.*\.sh$
+        files: ^(scripts|tests)/.*\.sh$
       - id: markdownlint
         name: markdownlint
         entry: markdownlint
         language: system
         types: [markdown]
+      - id: hook-tests
+        name: hook tests
+        entry: bash tests/run.sh
+        language: system
+        files: ^(scripts/|tests/|settings\.json$)
+        pass_filenames: false

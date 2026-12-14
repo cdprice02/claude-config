@@ -28,16 +28,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: shellcheck scripts/*.sh
+      - run: shellcheck scripts/*.sh tests/*.sh
+
+  hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash tests/run.sh
 
   settings-schema:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pip install --quiet check-jsonschema
+      - uses: astral-sh/setup-uv@v7
       - run: |
           curl -sfL https://json.schemastore.org/claude-code-settings.json -o /tmp/schema.json
-          check-jsonschema --schemafile /tmp/schema.json settings.json
+          uvx check-jsonschema --schemafile /tmp/schema.json settings.json
 
   markdownlint:
     runs-on: ubuntu-latest

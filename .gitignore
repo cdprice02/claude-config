@@ -1,4 +1,4 @@
-# Deny everything by default — only explicitly listed files are tracked
+# Deny everything by default: only explicitly listed files are tracked
 *
 
 # Core config files
@@ -14,16 +14,22 @@
 !.github/
 !.github/workflows/
 !.github/workflows/*.yml
+!.github/dependabot.yml
 
 # Scripts
 !scripts/
 scripts/*
 !scripts/*.sh
 
-# User-level skills — allow the full tree so a skill can carry
-# references/, scripts/, or assets/ alongside its SKILL.md
-!skills/
-!skills/**
+# Hook tests
+!tests/
+tests/*
+!tests/*.sh
+
+# Reference docs
+!docs/
+docs/*
+!docs/*.md
 
 # User-level subagents
 !agents/
@@ -34,6 +40,3 @@ agents/*
 !commands/
 commands/*
 !commands/*.md
-
-# Skills synced down from claude.ai (syncClaudeAiSkills); per-account, not shared
-skills/synced/
