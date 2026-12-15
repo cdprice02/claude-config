@@ -1,0 +1,1693 @@
+/usr/bin/time -l nix eval --raw --option eval-cache false .#legacyPackages.aarch64-darwin.hello.drvPath 2>&1
+/usr/bin/time -l nix eval --raw --option eval-cache false .#packages.aarch64-darwin.docs-tools-md.drvPath 2>&1
+/usr/bin/time -p nix eval --option eval-cache false --raw .#packages.$S.docs-tools-md.drvPath 2>&1
+/usr/bin/time -p nix flake check --system aarch64-darwin --option eval-cache false 2>&1
+/usr/bin/time -p nix flake check > $D/after.log 2>&1
+actionlint .github/workflows/*.yml
+agg --help
+asciinema rec --help
+awk '/^[^#]/{print NR": "$0}' $f.nix
+awk '/^worktree /{print $2}'
+awk '/diff --git/{p=1} p'
+awk 'NR%25==0'
+awk '{print $1,$2,$3}'
+awk '{print $2" -> "$3}'
+awk '{print $2,$3}'
+awk '{print $3}'
+awk '{printf "%s:%s ",$1,$2} END{print ""}'
+awk '{t=substr($1,12,5)} {c[t]++} END{for(k in c)print k,c[k]}'
+awk -F: '{print $1": "$3}'
+base64 -d
+base64 -d 2>/dev/null
+base64 -d > $W/x 2>/dev/null
+bash $R/tests/hooks.sh
+bash $R/tests/hooks.sh 2>&1
+bash $R/tests/run.sh
+bash $R/tests/wiring.sh
+bash $T/tests/wiring.sh
+bash hooks.sh
+bash scripts/commit-msg-check.sh
+bash tests/hooks.sh
+bash tests/run.sh
+bash tests/run.sh 2>&1
+bash tests/run.sh > /tmp/kiro-tests.out 2>&1
+bash tests/run.sh >/dev/null
+bash tests/wiring.sh
+bash wiring.sh
+brctl status 2>&1
+cargo audit
+cargo install
+cat "Neon_Platformer/.project" 2>/dev/null
+cat $(nix eval --raw .#formatter.aarch64-darwin.outPath)/bin/treefmt
+cat $D/programs/nixf-diagnose.nix 2>/dev/null
+cat $HM/modules/default.nix
+cat $HM/modules/lib/... 2>/dev/null
+cat $N/nixos-modules/home-manager.nix 2>/dev/null
+cat $N/nmt.nix
+cat $P/home-manager-module.nix 2>/dev/null
+cat $P/nix/home-manager-options.nix $P/nix/shared.nix
+cat $R/$f
+cat $SP/tail.nix >> flake.nix
+cat $W/modules/features/claude.nix
+cat $d/CLAUDE.md
+cat $d/settings.json
+cat $f
+cat $hm/release.json 2>/dev/null
+cat -A
+cat -n
+cat -n $f
+cat -n bootstrap.sh
+cat -n modules/base.nix
+cat ../oracle-docs-base.txt
+cat .claude-plugin/plugin.json 2>/dev/null
+cat .claude/skills/nix-atelier/SKILL.md
+cat .env.example settings/mcp.json hooks/*
+cat .envrc 2>&1
+cat .git-blame-ignore-revs
+cat .git/hooks/.pre-commit-config.yaml
+cat .git/hooks/pre-commit 2>/dev/null
+cat .github/actions/setup-nix/action.yml
+cat .github/dependabot.yml
+cat .github/eval-configs.sh
+cat .github/pull_request_template.md
+cat .github/scripts/verify-darwin.sh
+cat .github/workflows/*
+cat .github/workflows/*.yml .github/dependabot.yml 2>&1
+cat .github/workflows/*.yml 2>/dev/null
+cat .github/workflows/check.yml
+cat .github/workflows/check.yml .github/workflows/security.yml
+cat .github/workflows/security.yml
+cat .github/workflows/security.yml .github/actions/setup-nix/action.yml treefmt.nix
+cat .gitignore
+cat .gitignore .pre-commit-config.yaml .github/workflows/*.yml CLAUDE.md README.md
+cat .gitmodules
+cat .markdownlint.yaml
+cat .pre-commit-config.yaml
+cat .pre-commit-config.yaml .github/workflows/check.yml
+cat .pre-commit-config.yaml .markdownlint.yaml .gitignore .gitattributes
+cat .pre-commit-config.yaml 2>/dev/null
+cat /etc/nix/nix.conf
+cat /etc/zshenv
+cat /etc/zshenv 2>/dev/null
+cat >> /dev/null
+cat AGENTS.md CLAUDE.md
+cat ARCHITECTURE.md
+cat ARCHITECTURE.md CLAUDE.md
+cat ARCHITECTURE.md GLOSSARY.md
+cat ARCHITECTURE.md README.md
+cat CHANGELOG.md
+cat CLAUDE.md
+cat CLAUDE.md 2>/dev/null
+cat CLAUDE.md CONTRIBUTING.md ARCHITECTURE.md GLOSSARY.md docs/adr/*
+cat CLAUDE.md GLOSSARY.md
+cat CONTRIBUTING.md
+cat GLOSSARY.md
+cat GLOSSARY.md ARCHITECTURE.md
+cat GLOSSARY.md README.md CONTRIBUTING.md justfile flake.nix CHANGELOG.md
+cat MEMORY.md
+cat README.md
+cat README.md CONTRIBUTING.md
+cat README.md docs/smoke-list.md
+cat README.md justfile
+cat SECURITY.md
+cat agents/implementer.md
+cat base.time
+cat docs/adr/*
+cat docs/adr/*.md
+cat docs/adr/0001*
+cat docs/adr/0003*
+cat docs/adr/0004*.md
+cat docs/adr/0004*.md docs/adr/0003*.md
+cat docs/agents/toolchain.md 2>/dev/null
+cat docs/bootstrap.md
+cat docs/configs.md
+cat docs/setup/README.md
+cat docs/setup/README.md docs/setup/linux.md docs/setup/macos.md
+cat docs/setup/linux-no-root.md
+cat docs/smoke-list.md
+cat docs/smoke-list.md README.md
+cat docs/troubleshooting.md
+cat dotfiles-pinned.nix default.nix
+cat fc-br.log
+cat fixtures.nix options.nix
+cat fixtures/declared-options.nix
+cat flake.lock
+cat flake.nix
+cat flake.nix justfile
+cat flake.nix lib/framework.nix lib/builders.nix lib/features.nix lib/systems.nix lib/tool-why.nix modules/atelier.nix modules/atelier-lib.nix
+cat flake.nix machines/laptop-system.nix
+cat gui.nix
+cat implementer-brief.md
+cat issues.md
+cat justfile
+cat justfile CLAUDE.md
+cat lib/builders.nix
+cat lib/docs-configs.nix
+cat lib/docs-reference.nix
+cat lib/docs-reference.nix lib/tool-why.nix
+cat lib/doctorChecks.nix
+cat lib/features.nix
+cat lib/features.nix lib/builders.nix lib/framework.nix lib/systems.nix
+cat lib/flake-module.nix
+cat lib/flake-module.nix lib/docs-reference.nix lib/doctorChecks.nix parts/*.nix
+cat lib/flake-module.nix parts/*.nix flake.nix modules/atelier.nix modules/atelier-lib.nix modules/machine.nix modules/dotfiles.nix
+cat lib/flake-module.nix parts/configs.nix
+cat lib/framework.nix
+cat lib/framework.nix lib/features.nix
+cat lib/hm-compat.nix
+cat lib/mkConfigs.nix
+cat lib/mkConfigs.nix lib/mkProfile.nix
+cat lib/mkDoctor.nix
+cat lib/mkProfile.nix
+cat lib/mkProfile.nix lib/framework.nix
+cat lib/mkProfile.nix modules/machine.nix
+cat lib/mkconfigs.nix 2>/dev/null
+cat lib/systems.nix
+cat lib/tool-catalog-drift.nix
+cat machines/laptop-system.nix
+cat modules/atelier-lib.nix
+cat modules/atelier.nix
+cat modules/base.nix
+cat modules/core/git.nix
+cat modules/core/home.nix
+cat modules/core/packages.nix
+cat modules/core/shell.nix
+cat modules/docs-gen.nix
+cat modules/docs-gen.nix lib/tool-catalog-drift.nix
+cat modules/doctor.nix
+cat modules/doctor.nix lib/mkDoctor.nix lib/doctorChecks.nix tests/doctor.nix
+cat modules/doctor.nix lib/mkDoctor.nix modules/core/git.nix modules/features/claude.nix modules/features/neovim.nix
+cat modules/doctor.nix lib/mkDoctor.nix tests/doctor.nix docs/adr/0004*
+cat modules/env.nix
+cat modules/features.nix
+cat modules/features.nix 2>/dev/null
+cat modules/features.nix lib/tool-catalog-drift.nix
+cat modules/features/$f.nix
+cat modules/features/bitwarden.nix
+cat modules/features/claude.nix
+cat modules/features/claude.nix modules/features/cloud.nix
+cat modules/features/claude.nix modules/features/k8s.nix
+cat modules/features/claude.nix modules/lib/native-installer.nix
+cat modules/features/data.nix modules/features/qmk.nix
+cat modules/features/lang-node.nix
+cat modules/features/nix-tools.nix
+cat modules/features/planted.nix
+cat modules/features/tmux.nix
+cat modules/features/{claude,cloud,bitwarden,nix-index}.nix
+cat modules/gui-linux.nix
+cat modules/gui.nix
+cat modules/gui.nix modules/gui-darwin.nix modules/gui-linux.nix
+cat modules/lib/activation-failures.nix
+cat modules/lib/browsers.nix
+cat modules/lib/gui-base.nix
+cat modules/lib/gui-base.nix modules/gui-darwin.nix modules/gui-linux.nix system/darwin-browser.nix
+cat modules/lib/hm-compat.nix
+cat modules/lib/native-installer.nix
+cat modules/machine.nix
+cat modules/machine.nix modules/core/ssh.nix
+cat modules/machine.nix modules/features/claude.nix modules/lib/activation-failures.nix
+cat oracle.diff
+cat oracle.diff 2>&1
+cat oracle.done 2>&1
+cat oracle.sh
+cat out.txt
+cat parts/checks.nix
+cat parts/checks.nix tests/fixtures.nix
+cat parts/configs.nix parts/checks.nix lib/flake-module.nix tests/default.nix tests/flake-module.nix tests/mk-eval-check.nix
+cat parts/configs.nix parts/docs.nix
+cat parts/configs.nix tests/flake-module.nix
+cat parts/docs.nix
+cat parts/docs/reference.nix
+cat parts/docs/tool-sections.nix
+cat parts/formatter.nix
+cat pr-333-r2.md
+cat review-333/findings.md pr-333-r2.md review-333/round-two.md
+cat review-333/round-two.md
+cat review-333/sweep.md
+cat scripts/bootstrap.sh
+cat scripts/bootstrap.sh CLAUDE.md README.md .pre-commit-config.yaml .markdownlint.yaml .gitignore .gitattributes
+cat scripts/mcp-headers.sh
+cat scripts/profile-check.sh
+cat scripts/session-start.sh
+cat scripts/voice-reminder.sh
+cat settings.json
+cat settings.overlay.json scripts/mcp-headers.sh
+cat settings/permissions.yaml README.md
+cat sweep.md
+cat system/*.nix modules/gui-darwin.nix modules/gui-linux.nix
+cat system/CLAUDE.md 2>/dev/null
+cat system/darwin-browser.nix
+cat system/darwin-browser.nix modules/lib/native-installer.nix
+cat system/darwin.nix
+cat system/darwin.nix system/darwin-browser.nix
+cat system/darwin.nix system/darwin-browser.nix system/home-manager.nix lib/builders.nix modules/gui.nix modules/gui-darwin.nix
+cat system/darwin.nix system/nixos.nix
+cat templates/*/justfile
+cat templates/default/README.md
+cat templates/default/flake.nix
+cat templates/default/flake.nix templates/default/README.md
+cat templates/default/justfile
+cat templates/default/machines/*
+cat templates/default/scripts/*
+cat tests/CLAUDE.md 2>/dev/null
+cat tests/bitwarden.nix
+cat tests/default.nix
+cat tests/default.nix 2>/dev/null
+cat tests/default.nix parts/checks.nix tests/nmt-instances.nix
+cat tests/default.nix tests/mk-eval-check.nix tests/features.nix
+cat tests/doctor.nix
+cat tests/feature-contract.nix
+cat tests/feature-contract.nix tests/schema.nix
+cat tests/features.nix
+cat tests/fixtures.nix
+cat tests/fixtures/state-version-*.nix
+cat tests/flake-module.nix
+cat tests/gui.nix
+cat tests/hooks.sh
+cat tests/hooks.sh tests/wiring.sh
+cat tests/hygiene.nix
+cat tests/mk-eval-check.nix
+cat tests/mk-eval-check.nix tests/default.nix
+cat tests/nmt-instances.nix
+cat tests/nmt/activation.nix
+cat tests/nmt/activation.nix modules/machine.nix
+cat tests/nmt/base.nix
+cat tests/nmt/composition.nix
+cat tests/nmt/default.nix
+cat tests/nmt/default.nix 2>/dev/null
+cat tests/nmt/fixtures/*.nix
+cat tests/nmt/fixtures/dotfiles.nix
+cat tests/nmt/gui-absent.nix
+cat tests/nmt/gui.nix
+cat tests/nmt/harness.nix
+cat tests/nmt/harness.nix tests/nmt/default.nix tests/nmt-instances.nix
+cat tests/nmt/machine-integration.nix
+cat tests/nmt/minimal.nix
+cat tests/nmt/shell-init.nix
+cat tests/nmt/ssh-config.nix
+cat tests/nmt/symlinks.nix
+cat tests/nmt/tmux.nix
+cat tests/options.nix
+cat tests/run.sh
+cat tests/run.sh .pre-commit-config.yaml
+cat tests/run.sh tests/wiring.sh scripts/session-start.sh
+cat tests/schema.nix
+cat tests/style-scan.awk
+cat tests/style.nix
+cat tests/style.nix tests/hm-lookup.nix
+cat tests/style.nix tests/style-scan.awk
+cat tests/template*.nix
+cat tests/template.nix
+cat tests/tmux-sessionizer.nix
+cat tests/wiring.sh
+cat title-*
+cat treefmt.nix
+cat treefmt.nix 2>/dev/null
+cat treefmt.nix tests/default.nix flake.nix
+cat v6-grilling-record.md
+cat ~/.claude/CLAUDE.md
+cat ~/.claude/agents/implementer.md 2>/dev/null
+cat ~/.config/alacritty/*.toml
+cat ~/.config/alacritty/alacritty.toml
+cat ~/.config/nix/nix.conf /etc/nix/nix.conf
+cat ~/.config/nix/nix.conf 2>/dev/null
+cat ~/.config/tmux/tmux.conf
+cat ~/.nix-atelier/config/claude/.gitignore 2>/dev/null
+cat ~/.nix-atelier/modules/gui-darwin.nix
+cat ~/.ssh/config 2>&1
+cat ~/repos/nix-atelier-wt/lint.log
+cat ~/repos/nix-atelier-wt/lint.log 2>/dev/null
+cat ~/repos/nix-atelier-wt/oracle.sh
+cat ~/repos/nix-atelier/CLAUDE.md
+cat ~/repos/nix-atelier/docs/../*.md 2>/dev/null
+cat ~/repos/nix-atelier/justfile 2>/dev/null
+chmod
+chmod +w docs/$name.md
+chmod +w docs/configs.md
+chmod +w docs/options.md
+chmod +w docs/tools.md
+chmod +x $R/scripts/*.sh
+chmod +x $R/tests/hooks.sh
+chmod +x scripts/eval-configs.sh
+chmod 644 $R/scripts/*.sh $R/tests/*.sh
+chmod 644 $R/tests/*.sh
+chown
+claude
+claude --version
+claude auto-mode defaults 2>&1
+column -c 160
+comm -13 base/$c.pk new/$c.pk
+comm -23 base/$c.pk new/$c.pk
+command -v claude
+command -v tmux >/dev/null
+cp "$(nix build .#packages.aarch64-darwin.docs-options-md --no-link --print-out-paths)" docs/options.md
+cp "$(nix build .#packages.aarch64-darwin.docs-tools-md --no-link --print-out-paths)" docs/tools.md
+cp $(nix build .#packages.$S.docs-configs-md --no-link --print-out-paths) docs/configs.md
+cp $SP/new.nix flake.nix
+cp -R ../scripts ../tests ../settings.json $T/
+cp -rP --no-preserve=mode $claude $out/claude
+cp ../../LICENSE.mit LICENSE
+cp ../doctor.bak tests/doctor.nix
+cp ../fw.bak lib/framework.nix
+cp ../good.json settings.overlay.json
+cp /tmp/mec.bak tests/mk-eval-check.nix
+cp docs/options.md $D/o.gen
+cp docs/options.md /tmp/x 2>/dev/null
+cp docs/tools.md $D/t.gen
+cp lib/framework.nix ../fw.bak
+cp settings.overlay.json ../good.json
+cp tests/doctor.nix ../doctor.bak
+cp tests/mk-eval-check.nix /tmp/mec.bak
+cp wt-285/tests/nmt/shell-init.nix $d/tests/nmt/shell-init.nix
+csrutil status
+curl -fsS https://app.cachix.org/api/v1/cache/nix-atelier 2>&1
+curl -fsS https://nix-atelier.cachix.org/nix-cache-info
+curl -s https://api.github.com/meta
+curl -s https://api.github.com/repos/owner/nix-atelier/issues/332
+curl -s https://api.github.com/repos/owner/nix-atelier/issues/365
+curl -s https://registry.npmjs.org/mcp-remote/0.18.3
+curl -sI https://claude.ai/install.sh
+curl -sL https://registry.npmjs.org/mcp-remote/-/mcp-remote-$v.tgz
+curl -sfL https://json.schemastore.org/claude-code-settings.json -o ../schema.json
+curl -sfL https://json.schemastore.org/claude-code-settings.json -o schema.json
+cut -c1-100
+cut -c1-110
+cut -c1-12
+cut -c1-120
+cut -c1-1200
+cut -c1-130
+cut -c1-140
+cut -c1-1400
+cut -c1-150
+cut -c1-1500
+cut -c1-160
+cut -c1-170
+cut -c1-180
+cut -c1-190
+cut -c1-2
+cut -c1-20
+cut -c1-200
+cut -c1-210
+cut -c1-220
+cut -c1-230
+cut -c1-240
+cut -c1-250
+cut -c1-260
+cut -c1-30
+cut -c1-300
+cut -c1-3000
+cut -c1-40
+cut -c1-40,100-230
+cut -c1-400
+cut -c1-500
+cut -c1-60
+cut -c1-600
+cut -c1-6000
+cut -c1-7
+cut -c1-70
+cut -c1-700
+cut -c1-8
+cut -c1-80
+cut -c1-90
+cut -c1-90 o294-new.txt
+cut -c1-900
+cut -c30-200
+cut -c30-220
+cut -c90-300
+cut -d: -f2
+cut -f1
+cut -f1,3
+cut -f2-
+cut -f3
+darwin-rebuild
+date -u +%H:%M:%S
+deadnix
+defaults -currentHost read NSGlobalDomain 2>&1
+defaults -currentHost read com.apple.controlcenter Bluetooth
+defaults -currentHost read com.apple.controlcenter Bluetooth 2>&1
+defaults domains
+defaults read $d 2>&1
+defaults read com.apple.dock persistent-apps
+defaults read com.apple.dock persistent-apps 2>/dev/null
+defaults read ~/Library/Preferences/ByHost/com.apple.controlcenter 2>/dev/null
+diff "$(nix build .#packages.aarch64-darwin.docs-tools-md --no-link --print-out-paths 2>/dev/null)" docs/tools.md
+diff $D/o.gen docs/options.md
+diff $D/t.gen docs/tools.md
+diff $P docs/tools.md
+diff $o1/bin/tmux-sessionizer $o2/bin/tmux-sessionizer
+diff - $f
+diff - CLAUDE.md
+diff - README.md
+diff -q - $f >/dev/null
+diff -rq "Most Really New Code" "Newest Newest Code on the Go" 2>&1
+diff -rq -x '._*' -x .DS_Store -x .idea "$C/DSU Summer IT/IdleRealms" "$W"
+diff /tmp/ts-main.txt /tmp/ts-now.txt
+diff <(cat ~/.ssh/config.bk) <(cat ~/.ssh/config)
+diff <(cut -c1-200 oracle375-before.txt) <(cut -c1-200 oracle375-after.txt)
+diff README.md -
+diff ccw/settings.json ccw-thin/settings.json
+diff drv-before.json drv-after.json
+diff names-before.json names-after.json
+diff o294-base.txt o294-new.txt
+diff old.txt new.txt
+diff oracle-docs-base.txt oracle-docs-head.txt
+diff oracle375-before.txt oracle375-after2.txt
+diff ~/.config/alacritty/alacritty.toml.150d1cec.bak ~/.config/alacritty/alacritty.toml
+dscl . -read ~ UserShell
+du -sh .
+du -sh . 2>/dev/null
+du -sh projects 2>/dev/null
+du -sh ~/Documents ~/Desktop ~/Downloads ~/Pictures ~/Movies ~/Music 2>/dev/null
+echo "  $d"
+echo "  --"
+echo " <- $a"
+echo " exit $?"
+echo "" >> .gitignore
+echo "## mineSweeper C"
+echo "## res names"
+echo "## snapshot Main/Game"
+echo "##### pc"
+echo "#$p -> $(gh pr view $p -R $R --json baseRefName -q .baseRefName)"
+echo "#390 $(gh pr view 390 -R $R --json state,mergeStateStatus -q '"\(.state) \(.mergeStateStatus)"' 2>/dev/null)"
+echo "#390 $(gh pr view 390 -R $R --json state,mergeStateStatus,headRefOid -q '"\(.state) \(.mergeStateStatus) \(.headRefOid[0:7])"' 2>/dev/null)"
+echo "#390 $(gh pr view 390 -R $R --json state,mergeable,autoMergeRequest -q '"\(.state) \(.mergeable) auto=\(.autoMergeRequest!=null)"' 2>/dev/null)"
+echo "$P"
+echo "$PATH"
+echo "$c exit ${PIPESTATUS[0]}"
+echo "$c"
+echo "$cfg $out"
+echo "$d -> $(readlink -f $d/nix)"
+echo "$f identical to source"
+echo "$f identical"
+echo "$f"
+echo "$o $n"
+echo "$r#$n [$l] <- $b"
+echo "$run"
+echo "(end)"
+echo "- added"
+echo "- removed"
+echo "--- from cache.nixos.org per job (top)"
+echo "--- from cachix (copying path lines) per job"
+echo "--- job log probe"
+echo "--- main push runs since #400"
+echo "--claude"
+echo "--launchctl"
+echo "--login zsh PATH"
+echo "--sec"
+echo "--ssh"
+echo "--tmux"
+echo "388 already contains main"
+echo "401 vs 399 rc=$?"
+echo "401 vs main rc=$?"
+echo "46: $s"
+echo "== $p"
+echo "== $r PRs"
+echo "== bundle id"
+echo "=== PR #273"
+echo "=== nix#296"
+echo "=== nix-atelier #344"
+echo "BROKEN $f -> $l"
+echo "CCD=$CLAUDE_CONFIG_DIR"
+echo "DIFF $f"
+echo "DIFF/absent $f"
+echo "GPS/EXIF markers:"
+echo "OK   $r  $(git -C $r rev-list --all --count) commits  $(gh repo view owner/$r --json visibility --jq .visibility)"
+echo "PATH=$PATH"
+echo "after exit $?"
+echo "bash -l:"
+echo "binary/large files in public repos:"
+echo "broken=$?"
+echo "build rc=$?"
+echo "cachix vs release merge rc=$?"
+echo "check $?"
+echo "check exit $?"
+echo "check exit ${PIPESTATUS[0]}"
+echo "check rc=$?"
+echo "curl rc=$?"
+echo "date-check=$?"
+echo "demo=$?"
+echo "docs=$?"
+echo "doctor rc=${PIPESTATUS[0]}"
+echo "dogfood outPaths identical"
+echo "exit $?"
+echo "exit ${PIPESTATUS[0]}"
+echo "exit=$?"
+echo "exit=${PIPESTATUS[0]}"
+echo "file: $f"
+echo "file=$f"
+echo "flake check exit $?"
+echo "flake-check=$?"
+echo "fmt $?"
+echo "fork=$R"
+echo "formatting exit=$?"
+echo "has .git"
+echo "identical=$n different=$d"
+echo "invalid exit $?"
+echo "just --list exit $?"
+echo "layout-map vs main tree diff:"
+echo "lint exit $? $(( $(date +%s)-s ))s"
+echo "lint exit $?"
+echo "lint rc=$?"
+echo "lint rc=${PIPESTATUS[0]}"
+echo "main is in branch"
+echo "mdl exit $?"
+echo "minimal=$out"
+echo "nixpkgs rev $nixpkgs"
+echo "no MERGE_HEAD"
+echo "old file check rc=$? (expect 1)"
+echo "p=$P"
+echo "planted exit=${PIPESTATUS[0]}"
+echo "profile=$CLAUDE_PROFILE"
+echo "ps=''${PIPESTATUS[*]}" >\&2
+echo "rc=$? :: $1"
+echo "rc=$?"
+echo "remove $w ($b)"
+echo "removed $b"
+echo "removed $w and branch $b"
+echo "removed $w"
+echo "run $id https://github.com/owner/nix-atelier/actions/runs/$id"
+echo "running system matches the built one"
+echo "same $f"
+echo "sc $?"
+echo "schema exit $?"
+echo "still running: $s"
+echo "td mtimes by month (src+res):"
+echo "tests rc=$?"
+echo "timeout: $s"
+echo "v5.1.0 type: $(git cat-file -t v5.1.0)"
+echo "valid exit $?"
+echo "wt=$W"
+echo $?
+echo $A
+echo $A $B
+echo $B
+echo $D
+echo $FILES
+echo $G
+echo $HM
+echo $MB
+echo $N
+echo $NMT
+echo $P
+echo $P2
+echo $PATH
+echo $S
+echo $SHELL
+echo $SRC
+echo $SSH_AUTH_SOCK
+echo $T
+echo $a
+echo $b
+echo $d
+echo $esc
+echo $h
+echo $hm
+echo $p
+echo $rid
+echo $sha
+echo ${PIPESTATUS[0]}
+echo ${pipestatus[1]}
+echo '{"permissions":{"deny":"x"}}' > $TMPDIR/o.json 2>/dev/null
+echo ---
+echo --- tmux conf
+echo ----
+echo ---3
+echo ---4
+echo ---links
+echo ---main
+echo ---profiles
+echo ....
+echo 1
+echo == runs
+echo ===
+echo === NSG
+echo === extra
+echo ====
+echo =====
+echo ======
+echo =====CLAUDE
+echo ====ADR
+echo ===MCP
+echo ===README
+echo ===dups
+echo ==PR
+echo ==nix closed recent
+echo >> README.md
+echo CHECKS SAME
+echo DOCS_OK
+echo EXIT $?
+echo EXIT=$?
+echo IDENTICAL
+echo LINT MEMBERS SAME
+echo NAMES_IDENTICAL
+echo NO-PASSPHRASE
+echo ORACLE SAME
+echo ORACLE-SAME
+echo ORACLE_IDENTICAL
+echo ORACLE_SAME
+echo SAME
+echo actionlint=$?
+echo activationPackage.drvPath
+echo al=$?
+echo al=\$?
+echo base=$?
+echo body-updated
+echo build=$?
+echo built
+echo cc-worktree-removed
+echo check $?
+echo check ${PIPESTATUS[0]}
+echo check=$?
+echo check_exit=$?
+echo clean
+echo clean exit=$?
+echo cleaned
+echo diffrc=$?
+echo done
+echo ea=$?
+echo exists
+echo exit $?
+echo exit ${PIPESTATUS[0]}
+echo exit=$?
+echo exit=${PIPESTATUS[0]}
+echo exit=${pipestatus[1]}
+echo exited
+echo fc=$?
+echo finished
+echo flake-check $?
+echo flake-check $? >> ../chk.log
+echo flake-check-exit $?
+echo flake-check=$?
+echo flake=$?
+echo fmt $?
+echo fmt-exit
+echo fmt=$?
+echo grep-done
+echo head-ok
+echo hm $hm
+echo identical
+echo idle
+echo job $J
+echo job=$job
+echo json ok
+echo lint $?
+echo lint $sys same
+echo lint=$?
+echo lint=${pipestatus[1]}
+echo main
+echo md=$?
+echo md=\$?
+echo native $?
+echo nix-atelier-worktrees-removed
+echo nmt-rc=${PIPESTATUS[0]}
+echo nobuild $?
+echo none-above-means-no-resource
+echo now
+echo ok
+echo passphrase-protected
+echo push=$?
+echo pushed
+echo rc=$?
+echo rc=${PIPESTATUS[0]}
+echo rc=${pipestatus[1]:-$?}
+echo remote=$r
+echo removed
+echo removed wt
+echo removed-empty-dirs
+echo rerun-started
+echo reset
+echo rev $src
+echo reverted $?
+echo run $id
+echo run $rid
+echo run=$run
+echo same
+echo sc=$?
+echo scan-done
+echo set
+echo shellcheck=$?
+echo started
+echo still
+echo unpiped=$?
+echo unset
+echo waited
+echo waiting
+echo wt-removed
+echo yaml ok
+eval "$(fnm env)"
+eval --json .#darwinConfigurations --apply 'x: builtins.head (builtins.attrNames x)' 2>/dev/null
+eval --json .#homeConfigurations --apply builtins.attrNames 2>/dev/null
+eval --raw .#inputs.home-manager.outPath 2>/dev/null
+eval check
+fdesetup status
+file ghw* 2>/dev/null
+file main.c
+file save.db
+find "$d" -type f -not -name '._*' -not -name .DS_Store -exec stat -f '%Sm' -t %Y-%m-%d {} +
+find "$p" -type f -not -name '._*' -not -name .DS_Store -not -path '*/bin/*'
+find "LWJGL Tower Defense" -type f -not -path '*/bin/*' -not -name '._*' -exec stat -f '%Sm' -t '%Y-%m-%d' {} +
+find "Tower Defense Game" -type f
+find -L ~/Library/Fonts /Library/Fonts -iname '*NerdFont*Mono*Regular*' 2>/dev/null
+find . -name '*.bak' -not -path './.git/*' -delete
+find . -path ./.git -prune -o -type l -print 2>/dev/null
+find . -type f ! -path './.git/*'
+find . -type f ! -path './.git/*' ! -path './CHANGELOG.md' ! -path './docs/adr/*' ! -path './flake.lock' ! -path './LICENSE' ! -path './tests/style*' -print0
+find . -type f -not -name '._*' -exec stat -f '%Sm %N' -t '%Y-%m-%d %H:%M' {} +
+find . -type f -not -name '._*' -not -name .DS_Store -exec stat -f '%Sm %N' -t '%Y-%m-%d %H:%M' {} +
+find . -type f -not -name '._*' -not -name .DS_Store -not -path './.idea/*' -exec stat -f '%Sm %N' -t '%Y-%m-%d %H:%M' {} +
+find . -type f \( -name '*.jpg' -o -name '*.pptx' \) -exec md5 -q {} + 2>/dev/null
+find . -type l
+find / -maxdepth 6 -path '*nix-darwin*' -name 'zsh*' 2>/dev/null
+find Neon_Platformer -type f -not -path '*/bin/*' -not -name '._*' -exec stat -f '%Sm' -t '%Y-%m-%d' {} +
+find html js images -type f -not -name '._*' -exec stat -f '%Sm' -t %Y-%m-%d {} +
+find modules lib system home -maxdepth 2 2>/dev/null
+find ~/.claude -maxdepth 2 -xtype l
+find ~/.nix-atelier/config/claude -name '*.bk' -not -path '*/.git/*'
+fnm --version
+fnm default 22 2>&1
+fnm default system
+fnm env
+fnm env --help
+fnm list
+gh --version
+gh auth
+gh auth status 2>&1
+gh issue close 286 -R owner/nix-atelier --reason completed --comment "Ruled out and decided in the comment above: no launchd environment injection." 2>&1
+gh issue create -R owner/nix-atelier --title "$t" --body-file $D/body-$i --label ready-for-agent 2>&1
+gh issue view 288 -R owner/nix-atelier --comments
+gh issue view 51 --comments
+gh issue view 52 --comments
+gh label list -R $R --limit 50 --json name -q '.[].name'
+gh label list -R owner/$r --limit 60 --json name -q '.[].name'
+gh label list -R owner/nix-atelier --limit 60 --json name -q '.[].name'
+gh pr checks 359 -R owner/nix-atelier --watch --interval 60 >/dev/null 2>&1
+gh pr checks 390 -R $R --json name,state 2>/dev/null
+gh pr merge 298 -R owner/nix-atelier --squash --delete-branch 2>&1
+gh pr merge 308 --squash --delete-branch >/dev/null 2>&1
+gh pr merge 390 -R $R --squash --delete-branch --auto 2>&1
+gh pr merge 46 -R $R --squash --delete-branch >/dev/null 2>&1
+gh pr merge 47 -R $R --squash --delete-branch 2>&1
+gh pr ready 354 -R owner/nix-atelier
+gh pr ready 402 -R owner/nix-atelier 2>&1
+gh pr view 397 -R $R --json state,mergeCommit -q '"\(.state) \(.mergeCommit.oid)"'
+gh release create v6.0.0 -R owner/nix-atelier --verify-tag --title "v6.0.0: cutover" --notes-file $N --latest 2>&1
+gh release view v5.1.0 -R $R --json name,isLatest,tagName -q '"\(.name) latest=\(.isLatest)"'
+gh release view v5.1.0 -R owner/nix-atelier --json name,isDraft,isPrerelease -q '"name=\(.name)"'
+gh release view v6.0.0 -R owner/nix-atelier --json name,url,isDraft -q '"\(.name) draft=\(.isDraft) \(.url)"'
+gh release view v6.0.0 -R owner/nix-atelier 2>&1
+gh repo view $R --json hasIssuesEnabled -q .hasIssuesEnabled
+gh repo view --json nameWithOwner -q .nameWithOwner
+gh repo view owner/nix-atelier --json visibility -q .visibility
+gh repo view owner/skills --json hasIssuesEnabled,isFork,defaultBranchRef --jq . 2>&1
+gh run rerun $id --failed -R owner/nix-atelier 2>&1
+gh run rerun $run -R $R --failed 2>&1
+gh run rerun 48115259094 --failed -R owner/nix-atelier 2>&1
+gh run rerun 48161835148 --failed -R owner/nix-atelier 2>&1
+gh run rerun 48169396397 --failed -R owner/nix-atelier >/dev/null 2>&1
+gh run rerun 48343358159 --failed -R owner/nix-atelier >/dev/null 2>&1
+gh run rerun 48397490431 -R owner/nix-atelier --failed
+gh run rerun 48698488090 -R $R --failed 2>&1
+gh run view $id -R owner/nix-atelier --log-failed 2>&1
+gh run view $rid -R owner/nix-atelier --log 2>/dev/null
+gh run view $rid -R owner/nix-atelier --log-failed 2>&1
+gh run view -R owner/nix-atelier --job 148637780689 --log 2>&1
+git -C ~/.nix-atelier describe --tags
+git -C ~/.nix-atelier status --porcelain
+git -C ~/repos/nix-atelier remote -v
+git -C ~/repos/nix-atelier worktree list
+git -c commit.gpgsign=false commit -q --allow-empty -m one
+git add -A
+git add -u
+git add flake.nix flake.lock justfile README.md
+git archive origin/main
+git branch
+git branch --show-current
+git branch -D "$b" -q
+git branch -D "$b" >/dev/null
+git branch -D $b -q
+git branch -D chore/bitwarden-cli-2026.11.2 2>&1
+git branch -D chore/release-v6.0.0 -q
+git branch -D ci/nixos-boot-verify 2>&1
+git branch -D feat/consumer-justfile
+git branch -D fix/justfile-machine-recipes >/dev/null
+git branch -D rebase-343
+git branch -D refactor/test-layout -q
+git branch -m fix/dock-trampolines
+git branch -r
+git cat-file -p HEAD
+git cat-file -p v5.1.0
+git cat-file -p v6.0.0
+git check-ignore -v .pre-commit-config.yaml
+git checkout --theirs flake.nix modules/gui-linux.nix
+git checkout -b chore/nix-atelier-v5.1.0 origin/main
+git checkout -q -b feat/laptop-menubar-settings
+git checkout -q main
+git cherry-pick -n e3cb3ae 2>&1
+git cherry-pick b6211d0 2>&1
+git cherry-pick ee5b431 09834d0 2>&1
+git cherry-pick f967499 83fb3ba 2>&1
+git clone --branch v5.0.0 --recurse-submodules https://github.com/owner/nix-atelier.git ~/.nix-atelier 2>&1
+git clone -q git@github.com:owner/claude-config.git ~/repos/claude-config
+git clone -q git@github.com:owner/skills.git $D 2>&1
+git clone -q https://github.com/owner/nix-atelier.git nix-atelier
+git commit -q --amend --no-edit
+git commit -q --no-edit
+git commit -q -m "Add .gitignore, MIT license, and README"
+git config --show-origin --get-all core.autocrlf
+git config --show-origin --get-all core.hooksPath
+git config --show-origin --get-all core.safecrlf
+git config core.hooksPath
+git describe --tags
+git describe --tags --abbrev=0 origin/main
+git describe --tags --always
+git describe --tags 2>&1
+git diff
+git diff --cached --stat
+git diff --stat
+git diff origin/main...HEAD --stat
+git fetch -q
+git fetch -q origin
+git fetch origin
+git fetch origin -q
+git filter-branch -f --index-filter 'git rm -q --cached --ignore-unmatch nohup.out' --prune-empty -- --all 2>&1
+git for-each-ref refs/original --format='%(refname)'
+git gc -q --prune=now
+git grep -n -i 'demo' origin/main -- flake.nix parts
+git init -q .
+git init -q . 2>/dev/null
+git log --oneline
+git log --oneline -1
+git log --oneline -3
+git log --oneline -3 origin/main
+git ls-files
+git ls-files --eol
+git ls-files --others --exclude-standard
+git ls-files .claude
+git ls-remote --tags https://github.com/cachix/cachix-action
+git ls-remote --tags origin
+git ls-remote origin refs/heads/main
+git ls-remote origin refs/tags/v6.0.0
+git ls-tree --name-only $M modules/features/
+git ls-tree --name-only origin/main parts/demo/
+git ls-tree -r --name-only origin/main
+git ls-tree -r --name-only origin/main parts/demo
+git merge --no-commit origin/main >/dev/null 2>&1
+git merge --no-edit origin/main 2>&1
+git merge --no-edit origin/main >/dev/null 2>&1
+git merge origin/main 2>&1
+git merge-base --is-ancestor origin/main origin/refactor/browser-tables
+git merge-base --is-ancestor rebase-343 FETCH_HEAD
+git merge-base HEAD origin/main
+git merge-base main upstream/main
+git merge-tree --write-tree origin/ci/release-automation origin/ci/cachix >/dev/null 2>&1
+git merge-tree --write-tree origin/ci/release-automation origin/feat/headless-darwin >/dev/null 2>&1
+git merge-tree --write-tree origin/main origin/feat/headless-darwin >/dev/null 2>&1
+git mv templates/default/machines templates/default/configs
+git pull -q
+git pull -q --ff-only
+git pull -q --ff-only 2>/dev/null
+git pull -q --ff-only git@github.com:owner/nix-atelier.git docs/tools-by-feature 2>&1
+git push -f origin chore/nixf-tidy-hooks 2>&1
+git push -q --force-with-lease git@github.com:owner/nix-atelier.git HEAD:ci/cachix
+git push -q git@github.com:owner/nix-atelier.git HEAD:refactor/activation-modules 2>&1
+git push -q git@github.com:owner/nix-atelier.git refs/tags/v6.0.0
+git push -q origin HEAD:feat/doctor-online-expiry
+git push -u origin chore/nix-atelier-v5.1.0
+git push origin --delete ci/nixos-boot-verify 2>&1
+git rebase -q -i --autosquash HEAD~3
+git rebase origin/main 2>&1
+git rebase upstream/main 2>&1
+git reflog expire --expire=now --all
+git remote -v
+git remote add upstream https://github.com/mattpocock/skills.git
+git remote get-url origin
+git remote prune origin 2>&1
+git reset --hard origin/main
+git reset -q
+git reset -q --hard origin/review/architecture-333
+git reset -q --soft origin/main
+git rev-list --count main..upstream/main
+git rev-parse --short HEAD
+git rev-parse --short origin/main
+git rev-parse HEAD
+git rev-parse origin/main
+git rm -q --cached planted.nix 2>&1
+git rm -q --cached repro.nix
+git rm -q .github/eval-configs.sh
+git rm -q modules/lib/gui-base.nix
+git show origin/main:.github/workflows/check.yml
+git show origin/main:justfile
+git show origin/main:modules/features/tmux.nix
+git show v5.0.0:justfile
+git stash -q
+git stash -q -u
+git stash list
+git stash pop -q
+git status
+git status --short
+git status --short 2>/dev/null
+git status -sb
+git submodule status
+git submodule update --init config/skills 2>&1
+git switch -c docs/laptop-hostname-adr
+git switch -q main
+git tag
+git tag --sort=-v:refname
+git tag -a v5.1.0 -m "v5.1.0 -- checkup" 57e5830
+git tag -a v6.0.1 -m "v6.0.1: firstpath" 7c2f632
+git tag -a v6.0.2 d488ec6 -m "v6.0.2: trimmed"
+git worktree add -q --detach $w origin/$r
+git worktree list
+git worktree prune
+git worktree remove --force $w
+gitleaks detect --no-banner --no-git --source . 2>&1
+gitleaks detect --no-banner --source . 2>&1
+gitleaks detect --no-banner 2>&1
+gitleaks detect --no-git --no-banner 2>&1
+gitleaks version
+grep "^$f:"
+grep "^[+-]"
+grep "copying path.*cache.nixos.org" $L
+grep "copying path.*nix-atelier.cachix.org" $L
+grep "nix flake check"
+grep '"_CFURLString"'
+grep 'Verify trampolines'
+grep '\.bk$'
+grep '^#'
+grep '^+'
+grep '^>'
+grep '^GIT.*PERSONAL'
+grep '^R'
+grep '^[+-] '
+grep '^[+-]'
+grep '^[+]'
+grep '^[-+]'
+grep '^[-+][^-+]'
+grep '^[<>]'
+grep 'check-style-scanner>'
+grep 'check-style>'
+grep 'ci/first-switch'
+grep 'first-switch (macos'
+grep 'first-switch (macos' > $L
+grep -- ' - '
+grep -- '-source'
+grep -A2 'skills'
+grep -A2 skills
+grep -A6 '^on:'
+grep -A6 -i 'ProgramArguments'
+grep -A8 "error: "
+grep -A8 '"nix-atelier"'
+grep -A8 '"nixpkgs": {'
+grep -B2 -A12 "error:"
+grep -B2 -A6 "failing"
+grep -B3 -A12 "error:"
+grep -B8 '^-.*"rev"'
+grep -E '^[+-][^+-]'
+grep -F "$B"
+grep -c '\[x\]' issues.md
+grep -c '^[<>]'
+grep -c '^\*\*'
+grep -i doctor
+grep -i tier
+grep -iv "retag"
+grep -iv '^.*skipping'
+grep -iv skipping
+grep -ln python3 scripts/*.sh
+grep -m1 '"rev"'
+grep -m1 linux
+grep -o '[a-zA-Z.]* = lib.mk[A-Za-z]*Option'
+grep -o '^          [a-zA-Z0-9-]* ='
+grep -o 'https://[^ ]*/pull/[0-9]*'
+grep -o 'runs/[0-9]*'
+grep -oE '\]\(([^)#h][^)#]*)' $f
+grep -rIn "nixfmt" --exclude-dir=.git --exclude=flake.lock --exclude=CHANGELOG.md .
+grep -rIn "–" . --exclude-dir=.git --exclude=CHANGELOG.md --exclude-dir=adr --exclude=flake.lock --exclude=*.svg
+grep -rl atelier-doctor . --exclude-dir=.git
+grep -rl sessionizer --include=* . 2>/dev/null
+grep -rln "continuum" ~/.nix-atelier --include='*.nix' 2>/dev/null
+grep -rln "tmux" tests
+grep -rln 'hm-compat' --include=*.nix .
+grep -rln doctor --include=*.nix --include=*.md .
+grep -rn "owner-lap" --exclude=issues.md .
+grep -rn -i dock --include=*.nix .
+grep -rni duckduckgo --include=*.nix --include=*.md -l .
+grep -rniE "\bprofiles?\b" --include=* -I . --exclude-dir=.git --exclude-dir=result
+grep -rniE "profile" --include=*.nix --include=*.md --include=justfile --include=*.yml . 2>/dev/null
+grep -rniI duckduckgo . --exclude-dir=.git
+grep -v '^./.git/'
+grep -v CHANGELOG
+grep 0004
+grep 375
+grep CONFLICT
+grep PERSONAL_ACCESS
+grep SKILL.md
+grep curl
+grep doctor
+grep ed25519
+grep ghw
+grep github.com/
+grep gitignore
+grep justfile
+grep planted
+grep scripts
+grep template
+grep test-layout
+head -0
+head -1
+head -1 $R/.gitignore
+head -10
+head -100
+head -1100
+head -12
+head -12 docs/tools.md
+head -12 modules/gui-darwin.nix modules/gui-linux.nix
+head -12 modules/gui.nix
+head -120
+head -14
+head -15
+head -150
+head -1500
+head -170
+head -2
+head -20
+head -20 .pre-commit-config.yaml
+head -20 CHANGELOG.md
+head -200
+head -230
+head -25
+head -25 docs/options.md
+head -250
+head -2500
+head -260
+head -3
+head -3 docs/decisions/0014* docs/decisions/0020*
+head -30
+head -30 CHANGELOG.md
+head -30 docs/profiles.md
+head -30 modules/gui-linux.nix
+head -300
+head -32
+head -4
+head -40
+head -40 modules/gui.nix
+head -40 tests/style-scan.awk
+head -400
+head -420
+head -45
+head -5
+head -5 machines/laptop-system.nix
+head -50
+head -6
+head -60
+head -60 CHANGELOG.md
+head -60 modules/docs-gen.nix
+head -70
+head -700
+head -8
+head -80
+head -89
+head -9
+head -90
+head -900
+head -95
+head -c 1500
+head -c 300
+head -c 300 ghw* 2>/dev/null
+head -c 3000
+head -n $((n-1)) flake.nix > $SP/new.nix
+head -n $((start-1)) justfile
+home-manager
+home-manager profile
+hostname
+hostname -s
+id -Gn
+id -un
+jq '.autoMode, .permissions.additionalDirectories, (.extraKnownMarketplaces)' $R/settings.json
+jq 'map_values(length)' drv-before.json
+jq 'map_values(length)' names-before.json
+jq -c '.hooks.SessionStart, .enabledPlugins, .permissions.deny[:3]' settings.json
+jq -c '.permissions.allow[]' $R/settings.json
+jq -c 'keys_unsorted' settings.json
+jq -e --arg n laptop 'index($n)'
+jq -e --arg n nope 'index($n)'
+jq -e . settings.json >/dev/null
+jq -r '.permissions.deny[]' $R/settings.json
+jq . $R/settings.json >/dev/null
+just --dry-run doctor --offline
+just --dry-run switch 2>&1
+just --dry-run switch laptop -n 2>&1
+just --list
+just --list 2>/dev/null
+just check
+just configs 2>&1
+just docs 2>&1
+just docs >/dev/null 2>&1
+just doctor 2>&1
+just flake-check 2>&1
+just fmt 2>&1
+just precommit
+just show full 2>&1
+just show laptop 2>&1
+just show zzz 2>&1
+just switch
+just switch -n 2>&1
+just switch bogus
+just switch nope -n 2>&1
+kill -0 68780 2>/dev/null
+kubectl get \*
+launchctl
+launchctl getenv PATH
+launchctl list
+launchctl print system/org.nixos.nix-gc 2>/dev/null
+ls "$C/$v/.history"
+ls "$C/$v/.vscode"
+ls "$T" 2>/dev/null
+ls "$a/Contents/Resources" 2>&1
+ls "$d"
+ls "DSU Summer IT"/*
+ls "LWJGL Tower Defense/mapTest"
+ls "LWJGL Tower Defense/src"
+ls "Really Really Newest Code on the Go" "Really Really Newest Code on the Go/Memory Game"
+ls "Really Really Newest Code on the Go/res"
+ls $(nix eval --raw nixpkgs#nix.outPath 2>/dev/null)/etc/profile.d 2>&1
+ls $C/skills
+ls $C/skills/skills
+ls $C/skills/skills 2>&1
+ls $C/skills/skills/engineering
+ls $D
+ls $D/programs
+ls $HM/modules/lib/bash 2>/dev/null
+ls $N
+ls $P
+ls $P 2>/dev/null
+ls $P/scripts
+ls $P2
+ls $P2/*/
+ls $S
+ls $hm/modules/targets/darwin/
+ls $p/modules/targets/darwin/
+ls $s
+ls -A "$p"
+ls -A $W
+ls -L $FNM_MULTISHELL_PATH/
+ls -R machines docs
+ls -R machines docs .github 2>/dev/null
+ls -R tests
+ls -a
+ls -a . .claude .claude/skills 2>/dev/null
+ls -a .githooks .pre-commit-config.yaml .claude 2>&1
+ls -a templates/default
+ls -d /tmp/doctor-fixture 2>&1
+ls -d /tmp/doctor-fixture* 2>/dev/null
+ls -d ~/.claude/skills/*.bk ~/.claude/*.bk 2>/dev/null
+ls -d ~/repos/claude-config 2>/dev/null
+ls -l docs/assets/nh-switch.gif
+ls -l ~/.nix-profile/bin/nix 2>/dev/null
+ls -la
+ls -la docs/assets/nh-switch.gif
+ls -la ~/.claude/CLAUDE.md ~/.claude 2>&1
+ls -laL $p 2>&1
+ls -laR fixtures/claude-fixture
+ls -ld "$HOME/Applications/Home Manager Apps" "$HOME/Applications/Home Manager Trampolines"
+ls -ld /tmp/doctor-fixture
+ls -ld /tmp/doctor-fixture* 2>&1
+ls -ld ~/.claude ~/.config/nvim ~/.claude/CLAUDE.md ~/.claude/skills ~/.claude/skills/commit ~/.claude/settings.json
+ls -lt /nix/var/nix/profiles/ ~/.local/state/nix/profiles 2>&1
+ls . bootstrap* modules* nix* 2>/dev/null
+ls . lib parts docs
+ls . parts docs
+ls ..
+ls ../mcpr/0.18.1/package/dist >/dev/null
+ls ../review-333
+ls .agents .agents/adr
+ls .claude
+ls .claude .claude/skills 2>/dev/null
+ls .claude/skills/nix-atelier
+ls .claude/worktrees 2>/dev/null
+ls .git 2>/dev/null
+ls .git/hooks
+ls .github
+ls .github .github/*
+ls .github .github/actions/*
+ls .github 2>/dev/null
+ls .github/ISSUE_TEMPLATE
+ls .github/actions
+ls .github/actions/*
+ls .github/scripts 2>&1
+ls .github/workflows
+ls .github/workflows .github/actions 2>&1
+ls .github/workflows 2>/dev/null
+ls .github/workflows template* 2>/dev/null
+ls .gitmodules 2>&1
+ls .nixfmt* .editorconfig 2>&1
+ls /Applications
+ls /Library/LaunchDaemons
+ls /etc/*nix* 2>&1
+ls /etc/nix
+ls /nix/store
+ls 0.18.3/package 0.18.3/package/dist
+ls CHANGELOG.md
+ls CLAUDE.md 2>&1
+ls CODING_STANDARDS.md CONTRIBUTING.md CLAUDE.md ARCHITECTURE.md GLOSSARY.md docs/style* docs/agents 2>&1
+ls CONTRIBUTING.md CLAUDE.md ARCHITECTURE.md docs/adr 2>&1
+ls CONTRIBUTING.md CODING_STANDARDS.md CLAUDE.md 2>&1
+ls CONTRIBUTING.md CODING_STANDARDS.md docs/agents 2>&1
+ls Desktop Documents Images Rocky School
+ls Desktop Documents Images Rocky School/*
+ls Documents
+ls Documents/*
+ls GLOSSARY* CONTEXT* 2>/dev/null
+ls GLOSSARY.md 2>/dev/null
+ls GLOSSARY.md CLAUDE.md AGENTS.md 2>/dev/null
+ls agents commands
+ls art
+ls art/*
+ls ccw-thin/.github
+ls ccw-thin/scripts ccw-thin/tests 2>&1
+ls checks docs 2>/dev/null
+ls config
+ls docs
+ls docs 2>/dev/null
+ls docs docs/adr
+ls docs docs/adr 2>/dev/null
+ls docs/ -R
+ls docs/adr
+ls docs/adr 2>/dev/null
+ls docs/adr templates 2>/dev/null
+ls docs/agents 2>/dev/null
+ls docs/decisions
+ls docs/setup
+ls docs/setup .github/workflows
+ls docs/setup docs/adr
+ls features
+ls html js styles
+ls inClass/CSC150
+ls justfile 2>/dev/null
+ls lib
+ls lib docs
+ls lib parts tests tests/nmt
+ls lib tests modules templates 2>/dev/null
+ls machines
+ls machines .github/workflows docs docs/*
+ls machines docs
+ls modules
+ls modules .
+ls modules modules/core modules/features
+ls modules modules/features
+ls modules/darwin* 2>/dev/null
+ls modules/features
+ls modules/features modules 2>/dev/null
+ls modules/features system system/features
+ls modules/features system tests
+ls modules/features/tmux
+ls modules/lib
+ls modules/lib tests* 2>/dev/null
+ls new
+ls parts 2>/dev/null
+ls parts lib tests* 2>/dev/null
+ls parts tests
+ls parts/demo 2>/dev/null
+ls pkgs parts/demo
+ls pkgs system
+ls res
+ls review-333
+ls scripts
+ls scripts .github/workflows
+ls scripts 2>&1
+ls skills agents 2>/dev/null
+ls skills skills/*
+ls system
+ls system modules
+ls system modules modules/features
+ls template* templates 2>/dev/null
+ls templates templates/*
+ls templates/default
+ls templates/default -a
+ls templates/default templates/default/*
+ls templates/default templates/default/.github/workflows 2>/dev/null
+ls templates/default/*
+ls templates/default/scripts
+ls templates/default/scripts templates/default/machines
+ls tests
+ls tests lib parts modules
+ls tests parts
+ls tests tests/nmt
+ls tests/fixtures
+ls tests/fixtures tests/nmt
+ls tests/fixtures tests/nmt .github/workflows .github/actions 2>/dev/null
+ls tests/nmt
+ls tests/nmt/fixtures
+ls week1
+ls ~/.cache/pre-commit 2>/dev/null
+ls ~/.claude
+ls ~/.claude.bk 2>/dev/null
+ls ~/.claude/hooks 2>/dev/null
+ls ~/.claude/projects
+ls ~/.claude/skills
+ls ~/.config/alacritty
+ls ~/.config/gh 2>&1
+ls ~/.kiro 2>/dev/null
+ls ~/.local/share/fnm/aliases 2>&1
+ls ~/.nix-atelier
+ls ~/.nix-atelier 2>/dev/null
+ls ~/.nix-atelier >/dev/null 2>&1
+ls ~/.nix-atelier/config/claude
+ls ~/.nix-atelier/config/nvim
+ls ~/.nix-atelier/docs
+ls ~/.nix-atelier/system/
+ls ~/.nix-profile/bin
+ls ~/.nix-profile/bin 2>/dev/null
+ls ~/.ssh
+ls ~/.ssh ~/.ssh/config.d 2>&1
+ls ~/.tmux/resurrect ~/.local/share/tmux/resurrect 2>&1
+ls ~/.zshenv /etc/zshenv /etc/zprofile 2>&1
+ls ~/Applications
+ls ~/Applications ~/Applications/*/ 2>&1
+ls ~/Library/Application\ Support/Claude/claude-code* 2>&1
+ls ~/Library/Application\ Support/Logitech* 2>&1
+ls ~/Library/CloudStorage 2>&1
+ls ~/Library/Mobile\ Documents
+ls ~/Library/Mobile\ Documents 2>&1
+ls ~/Library/Mobile\ Documents/com~apple~CloudDocs
+ls ~/repos
+ls ~/repos/
+ls ~/repos/*/ -d
+ls ~/repos/claude-config/tests
+ls ~/repos/nix-atelier
+ls ~/repos/nix-atelier 2>/dev/null
+ls ~/repos/nix-atelier-ci/.github/actions 2>&1
+ls ~/repos/nix-atelier-wt
+ls ~/repos/nix-atelier-wt 2>&1
+ls ~/repos/nix-atelier-wt 2>/dev/null
+ls ~/repos/nix-atelier-wt/
+ls ~/repos/nix-atelier/*.md
+ls ~/repos/nix-atelier/../ >/dev/null
+ls ~/repos/nix-atelier/.git/hooks
+ls ~/repos/nix-atelier/GLOSSARY.md 2>/dev/null
+ls ~/repos/nix-atelier/docs/adr/
+magick identify docs/assets/nh-switch.gif
+markdownlint --config .markdownlint.yaml README.md CLAUDE.md agents/*.md commands/*.md docs/*.md
+mkdir $FNM_DIR/aliases
+mkdir -p $D
+mkdir -p ~/.local/share/bw-test
+mkdir -p ~/repos/nix-atelier-wt
+mkdir tree
+mv $T/s2 $T/settings.json
+mv MEMORY.md.new MEMORY.md
+mv justfile.new justfile
+mv lib/mkDoctor.nix.bak lib/mkDoctor.nix
+mv tests/tmux-sessionizer.nix.bak /tmp/x.bak
+nbconvert
+nh darwin switch --help
+nix --version
+nix build .#checks.aarch64-darwin.style --no-link -L 2>&1
+nix build .#lint --no-link
+nix build .#lint --no-link --keep-going 2>&1
+nix build .#lint --no-link 2>&1
+nix config check 2>&1
+nix config show system
+nix derivation show $B
+nix develop -c true >/dev/null 2>&1
+nix eval --show-trace .#homeConfigurations.full.activationPackage.outPath 2>&1
+nix eval .#checks.aarch64-darwin --apply builtins.attrNames 2>&1
+nix eval .#darwinConfigurations --apply builtins.attrNames 2>&1
+nix eval .#homeConfigurations --apply builtins.attrNames 2>&1
+nix flake check --system aarch64-darwin >/dev/null 2>&1
+nix flake check 2>&1
+nix flake check > $L 2>&1
+nix flake check >/dev/null 2>&1
+nix fmt -- --ci 2>&1
+nix fmt 2>&1
+nix fmt >/dev/null 2>&1
+nix fmt tests/tmux-sessionizer.nix 2>&1
+nix log .#checks.aarch64-darwin.atelier-doctor 2>&1
+nix log .#checks.aarch64-darwin.pre-commit 2>&1
+nix log .#checks.x86_64-linux.template-default 2>&1
+nix profile
+nix profile list 2>&1
+nix run --inputs-from . nixpkgs#nixf-diagnose -- --help 2>&1
+nix run nixpkgs#actionlint
+nix run nixpkgs#just -- --list >/dev/null
+nix run nixpkgs#nix-diff -- $B $A 2>&1
+nix shell nixpkgs#actionlint -c actionlint
+nixfmt
+nixfmt --version
+node -v
+node scripts/check-frontmatter.mjs 2>&1
+nohup
+perl -pi -e 's#\.ssh/you(?=[\x27:\s])#.ssh/test#g' tests/nmt/activation.nix tests/nmt/minimal.nix tests/nmt/ssh-config.nix
+perl -pi -e 's/v5\.0\.0/v5.1.0/g' flake.nix README.md
+pgrep -f "^nix flake check"
+pgrep -f "nix flake check"
+pgrep -fl "flake check"
+pgrep -fl "nix flake check"
+pgrep -fl merge-chain
+pgrep -fl vim
+pgrep -l tmux
+pgrep -x nix
+pkill -f "nix flake check"
+pkill -f features-324/oracle.sh
+plutil -p /Library/LaunchDaemons/org.nixos.$f.plist
+pmset -g
+pmset -g custom
+pre-commit
+printenv
+ps -Ao pcpu,comm
+ps -axo pid,etime,command
+ps -axo pid,ppid,etime,stat,%cpu,command
+ps -axo pid,ppid,etime,stat,command
+ps -o command= -p $PPID
+ps -o pid,ppid,command -p $(pgrep tmux)
+ps aux
+python3 --version
+python3 -I build_memory.py >/dev/null
+python3 -I v6-tickets.py
+python3 ../union-changelog.py CHANGELOG.md
+readlink -f ~/.claude/CLAUDE.md
+readlink -f ~/.nix-atelier/config/nvim/.gitignore
+readlink /run/current-system
+readlink ~/.claude
+readlink ~/.claude/skills/commit
+readlink ~/.config/alacritty/alacritty.toml
+readlink ~/.config/nvim/init.lua
+readlink ~/.nix-profile
+rm $R/scripts/profile-check.sh
+rm $f.bak
+rm -f /tmp/x.json
+rm -f check.log chk.log fc.out fc277.log fw.bak lint.log lint.out oracle.sh pass1.nix pass2.nix pass3.nix red.out red2.out repro.orig
+rm -f ghw
+rm -rf $D 2>/dev/null
+rm -rf $S
+rm -rf /tmp/doctor-fixture 2>&1
+rm -rf staging/memory-game
+rm -rf tree
+rm /tmp/new-eval.sh
+rm flake.nix.bak
+rm flake.nix.orig
+rm issues.md
+rm justfile.bak .github/workflows/check.yml.bak
+rm planted.nix
+rm tests/style.nix.bak
+rmdir
+rmdir docs perf
+rmdir nix-atelier-wt 2>&1
+rsync
+rustup
+scutil --get ComputerName
+scutil --get HostName
+scutil --get LocalHostName
+sed "s/^/  /"
+sed 's/.*-\(.*\)\.drv.*/\1/'
+sed 's/.*\.//'
+sed 's/:.*mkOut/: mkOut/'
+sed 's/<[^>]*>/ /g'
+sed 's/=.*/=<..>/'
+sed 's/=.*/=<redacted>/'
+sed 's/[0-9TZ:.-]*Z //'
+sed 's/\(gh[a-z]_\)[A-Za-z0-9_*]*/\1***/'
+sed 's/](//'
+sed 's/^ *> //'
+sed 's/^ *\([0-9]*\)/\1+13/'
+sed 's/^ *\([0-9]*\)/\1+169/'
+sed 's/^ *\([0-9]*\)/\1+59/'
+sed 's/^/   /'
+sed 's/^[0-9TZ:.-]* //'
+sed 's/^[0-9TZ:.-]*Z //'
+sed 's/^[^:]*://'
+sed 's/_[0-9]*//'
+sed 's/https\?:\/\/[^ )]*/<url>/g'
+sed 's/nmt-test-.*/nmt-test/'
+sed -E 's/.*_([0-9]{14})\..*/\1/'
+sed -e '/[Aa]nnex/d' -e 's/(2026-12-09)//' $d/v6-grilling-record.md
+sed -i.bak 's/"two words"/"twowords"/' tests/tmux-sessionizer.nix
+sed -i.bak 's/\[ -n "\$3" \] \&\& \[ -s "\$3" \]/false/' lib/mkDoctor.nix
+sed -i.orig '71,$d' flake.nix
+sed -n 1,20p
+sed -n 1,40p
+sed -n 1,60p
+sh ../features-324/oracle.sh ../oracle-docs-base.txt
+sh oracle-294.sh $W > o294-new.txt 2>&1
+shellcheck $R/scripts/*.sh $R/tests/*.sh
+shellcheck $R/scripts/*.sh $R/tests/hooks.sh
+shellcheck $R/tests/*.sh $R/scripts/*.sh
+shellcheck hooks.sh ../scripts/*.sh
+shellcheck hooks.sh ../scripts/*.sh wiring.sh
+shellcheck hooks/*.sh scripts/*.sh tests/*.sh
+shellcheck scripts/*.sh checks/*.sh
+shellcheck scripts/*.sh tests/*.sh
+shellcheck wiring.sh
+sips -g pixelWidth -g pixelHeight "$f"
+sleep 1
+sleep 10
+sleep 100
+sleep 120
+sleep 170
+sleep 2
+sleep 20
+sleep 240
+sleep 30
+sleep 5
+sleep 60
+sleep 90
+sort -k3 -nr
+sort -n
+sort -rk3
+sort -rn
+sort -t- -k3 -n
+sort -t_ -k2
+sort -u
+sort -z
+spctl --status
+sqlite3 save.db '.tables' 2>&1
+sqlite3 save.db 'select * from scores limit 5' 2>&1
+ssh -T
+ssh-add -l 2>&1
+ssh-keygen
+ssh-keygen -F github.com -f ~/.ssh/known_hosts 2>/dev/null
+ssh-keygen -l -f $k.pub 2>&1
+ssh-keygen -y -P '' -f $k >/dev/null 2>&1
+stat -f '%Sm %N' "$HOME/Applications/Home Manager Trampolines"/*.app
+stat -f '%Sm %N' -t '%H:%M:%S' ~/.nix-atelier/config/nvim/init.lua ~/.config/nvim/init.lua
+statix
+sw_vers
+sw_vers -productVersion
+systemsetup -getremotelogin 2>&1
+tail -0
+tail -1
+tail -12
+tail -12 $D/lint.log
+tail -12 modules/core/shell.nix
+tail -120
+tail -14
+tail -15
+tail -15 ../check.log
+tail -15 check.log
+tail -15 tests/doctor.nix
+tail -2
+tail -2 ../check-340.log
+tail -2 check.log
+tail -20
+tail -20 docs/setup/macos.md
+tail -22
+tail -25
+tail -25 $L
+tail -25 ../fc277.log
+tail -25 ~/repos/nix-atelier-wt/fc277.log
+tail -3
+tail -30
+tail -30 tests/default.nix
+tail -35
+tail -4
+tail -4 $P
+tail -4 ~/repos/nix-atelier-wt/lint.log
+tail -40
+tail -45
+tail -5
+tail -5 justfile
+tail -50
+tail -6
+tail -60
+tail -8
+tail -8 $L
+tail -80
+tail -9
+tail -n +1
+tail -n +4
+tar -x -C $D
+tar xz -C $v
+test ! -e ~/.nix-atelier
+test -e $D
+test -e <(git show origin/main:.claude/skills/nix-atelier/SKILL.md 2>/dev/null)
+test -n "$P"
+time nix build .#checks.aarch64-darwin.feature-contract --no-link --show-trace 2>&1
+time nix eval --no-write-lock-file .#nixosConfigurations.full-nixos._module.args --apply builtins.attrNames 2>&1
+timeout
+timeout 120 nix eval --raw --inputs-from . nixpkgs#lib.version 2>&1
+timeout 550 just check 2>&1
+timeout 590 nix flake check --no-build 2>&1
+timeout 60 gh api "repos/$R/actions/jobs/$job/logs" 2>&1
+timeout 60 gh api "repos/$R/actions/jobs/$job/logs" 2>/dev/null
+timeout 60 gh run view $run -R $R --log 2>&1
+timeout 60 gh run view $run -R $R --log-failed 2>&1
+timeout 600 nix flake check 2>&1
+timeout 90 gh run view 49196742425 -R $R --log-failed 2>&1
+timeout 90 git push git@github.com:owner/nix-atelier.git HEAD:ci/first-switch-docs-commands 2>&1
+tmutil destinationinfo 2>&1
+tmux -L datecheck kill-server
+tmux -V
+tmux ls 2>&1
+touch docs/options.md
+touch tests/template.nix
+tr -d ' ='
+tr -s ' '
+tr A-Z a-z
+treefmt
+umask
+uname -m
+uniq -c
+uniq -d
+uptime
+uv export
+uv tool
+uvx check-jsonschema --schemafile ../schema.json settings.overlay.json
+uvx check-jsonschema --schemafile schema.json $R/settings.json
+wc -c
+wc -c CLAUDE.md CONTRIBUTING.md ARCHITECTURE.md GLOSSARY.md docs/adr/*
+wc -l
+wc -l $F
+wc -l < $L
+wc -l flake.nix
+websocat
+which -a claude nvim tmux alacritty
+which -a nix
+which -a nixfmt
+which -a treefmt nixfmt
+which actionlint markdownlint npx nix
+which actionlint shellcheck
+which gawk
+which gitleaks
+which jq shellcheck markdownlint pre-commit
+which just
+which just nh jq
+which nix jq
+which nix just gh
+which nix-diff dyff
+which node
+which ruff
+which shellcheck markdownlint actionlint check-jsonschema jq uvx pre-commit nix shfmt
+which shellcheck markdownlint actionlint gitleaks check-jsonschema jq uvx pre-commit
+which shellcheck markdownlint actionlint gitleaks check-jsonschema jq uvx pre-commit nix
+which shellcheck markdownlint jq pre-commit
+which zsh dash
+xargs
+xargs -0 -r grep -lI .
+xargs -I{} cat {}/release.json
+xargs -d/xargs -0 -r grep -lI .
+xargs -n1 basename
+xargs -n1 git update-ref -d
+xargs grep -n "\.github" -l 2>/dev/null
+xargs rm --
+xargs sed -i '' 's/v6\.0\.1/v6.0.2/g'
+xargs sed -i.bak 's/v6\.0\.0/v6.0.1/g'
+xcode-select -p
+zsh -lic 'echo $PATH' 2>&1

@@ -25,6 +25,10 @@ scripts/*
 !tests/
 tests/*
 !tests/*.sh
+!tests/*.py
+!tests/corpus/
+tests/corpus/*
+!tests/corpus/*.txt
 
 # Reference docs
 !docs/

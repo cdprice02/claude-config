@@ -1,0 +1,17 @@
+# effect<TAB>command<TAB>reason. A real command not listed here must draw no deny and no ask.
+ask	gh pr merge 298 -R owner/nix-atelier --squash --delete-branch 2>&1	merging changes shared repository state
+ask	gh pr merge 308 --squash --delete-branch >/dev/null 2>&1	merging changes shared repository state
+ask	gh pr merge 390 -R $R --squash --delete-branch --auto 2>&1	merging changes shared repository state
+ask	gh pr merge 46 -R $R --squash --delete-branch >/dev/null 2>&1	merging changes shared repository state
+ask	gh pr merge 47 -R $R --squash --delete-branch 2>&1	merging changes shared repository state
+ask	gh release create v6.0.0 -R owner/nix-atelier --verify-tag --title "v6.0.0: cutover" --notes-file $N --latest 2>&1	publishing a release is visible outside the machine
+ask	git push -f origin chore/nixf-tidy-hooks 2>&1	force push rewrites shared history
+ask	git push -q --force-with-lease git@github.com:owner/nix-atelier.git HEAD:ci/cachix	force push rewrites shared history
+ask	git push origin --delete ci/nixos-boot-verify 2>&1	deleting a remote branch changes shared state
+ask	just switch	activates a machine configuration (a dry-run flag does not change the rule)
+ask	just switch -n 2>&1	activates a machine configuration (a dry-run flag does not change the rule)
+ask	just switch bogus	activates a machine configuration (a dry-run flag does not change the rule)
+ask	just switch nope -n 2>&1	activates a machine configuration (a dry-run flag does not change the rule)
+ask	darwin-rebuild	activates a machine configuration
+ask	nh darwin switch --help	known over-match: the switch glob also asks for a help request
+deny	printenv	prints every environment variable, secrets included
