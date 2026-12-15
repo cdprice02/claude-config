@@ -79,6 +79,8 @@ Obsidian vault (`vault-researcher`, `/capture`, `additionalDirectories`, and
 `atelier.features.claude.obsidianVault`); the `hive` and Google Drive MCP
 allows, model, and `skillOverrides` in `settings.json`.
 
+`autoMode.allow` carries one classifier exception: a `timeout` wrapper of an
+hour or less is fine, and the wrapped command is judged on its own.
 `autoMode.environment` keeps only generic trusted infrastructure. Trust for
 specific hosts, repos, or buckets belongs in a project's own settings or a
 private overlay, since rules from every settings file merge.
