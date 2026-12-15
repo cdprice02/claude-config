@@ -30,7 +30,6 @@ bash scripts/commit-msg-check.sh
 bash tests/hooks.sh
 bash tests/run.sh
 bash tests/run.sh 2>&1
-bash tests/run.sh > /tmp/kiro-tests.out 2>&1
 bash tests/run.sh >/dev/null
 bash tests/wiring.sh
 bash wiring.sh
@@ -1346,7 +1345,6 @@ ls ~/.claude/projects
 ls ~/.claude/skills
 ls ~/.config/alacritty
 ls ~/.config/gh 2>&1
-ls ~/.kiro 2>/dev/null
 ls ~/.local/share/fnm/aliases 2>&1
 ls ~/.nix-atelier
 ls ~/.nix-atelier 2>/dev/null
