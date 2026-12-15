@@ -10,6 +10,10 @@
   "autoCompactWindow": 250000,
   "autoMemoryEnabled": true,
   "autoMode": {
+    "allow": [
+      "$defaults",
+      "Wrapping a command in `timeout` with a duration of one hour or less is allowed (for example `timeout 30 gh pr list`): it only bounds how long the wrapped command runs, and the wrapped command is judged on its own"
+    ],
     "environment": [
       "$defaults",
       "**Trusted domains**: cache.nixos.org and *.cachix.org (binary caches)",
