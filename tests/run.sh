@@ -5,7 +5,7 @@ set -u
 dir=$(cd -- "$(dirname -- "$0")" && pwd)
 status=0
 
-for t in hooks.sh wiring.sh; do
+for t in hooks.sh wiring.sh rules.sh; do
     bash "$dir/$t" || status=1
 done
 

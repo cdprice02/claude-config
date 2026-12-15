@@ -16,10 +16,20 @@ The `.gitignore` denies everything by default: allow a new file there.
 - `settings.json`: permissions, hooks, plugins, skill visibility, model.
 - `agents/`: `implementer` and `vault-researcher`. `commands/`: `/capture`.
 - `scripts/`: hooks and the status line. `tests/run.sh` runs `hooks.sh`
-  (sample input per hook) and `wiring.sh` (`settings.json` against `scripts/`).
+  (sample input per hook), `wiring.sh` (`settings.json` against `scripts/`)
+  and `rules.sh` (the permission rules against the corpora in `tests/corpus`).
 - `docs/smoke-list.md`: commands to try in a fresh session.
 
 Skills are not tracked: nix-atelier links its pinned skills input.
+
+## Permission policy
+
+Deny only what harms the machine or exposes secrets. Ask only for actions
+that change shared state outside the machine or activate a machine
+configuration. Everything else has no rule: the auto-mode classifier decides,
+and an explicit request counts as intent. A deny blocks in every mode and an
+ask prompts even in auto mode, so neither can be lifted from a project's
+settings; keep both lists short.
 
 ## Hooks
 
@@ -44,9 +54,31 @@ Sandboxing is the real boundary, and a follow-up issue tracks it.
   `env | ...` is denied through the bare `env` rule, and curl-to-shell by the
   stdin-shell denies (`sh`, `bash -s`), not by matching the pipe.
 
+- Claude Code also protects `rm` and `rmdir` on critical paths (the
+  filesystem root, top-level directories, the home and working directories)
+  by prompting or denying whatever the rules say, so the exact-match `rm -rf`
+  denies for root and home are a second layer. That check can miss commands,
+  and the rules match command text only.
+- Bash rules treat `*` as a wildcard anywhere, but `:*` only at the very end
+  of a pattern; `tests/rules.sh` fails on any other use.
+
+## Tests
+
+`tests/corpus/real-commands.txt` holds commands from real sessions, and the
+replay test fails when any of them draws a deny or an ask that
+`tests/corpus/expected-outcomes.txt` does not list with a reason. To add to
+it, append complete single-line commands (no secrets, hostnames or private
+names), run `bash tests/rules.sh`, and list any intended ask or deny with its
+reason. `tests/corpus/policy.txt` holds small hand-written fixtures for the
+policy edges.
+
 ## Make it yours
 
 Replace these personal parts in a fork: the preferences in `CLAUDE.md`; the
 Obsidian vault (`vault-researcher`, `/capture`, `additionalDirectories`, and
 `atelier.features.claude.obsidianVault`); the `hive` and Google Drive MCP
 allows, model, and `skillOverrides` in `settings.json`.
+
+`autoMode.environment` keeps only generic trusted infrastructure. Trust for
+specific hosts, repos, or buckets belongs in a project's own settings or a
+private overlay, since rules from every settings file merge.
